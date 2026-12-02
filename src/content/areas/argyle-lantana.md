@@ -76,8 +76,11 @@ Most routes use FM 407 to reach I-35W or I-35E. Test your peak-hour drive from t
 **What about schools?**  
 Campus assignments are address-specific and can change — verify the zone for any home before you finalize.
 
-### Nearby areas
+**How do taxes and HOAs work in Argyle and Lantana?**  
+They vary by address. Confirm taxing entities, any MUD or special district, and HOA dues for the specific property — do not rely on a citywide average or a neighbor's bill. This page does not list figures. Diego is not a financial planner and does not give legal or tax advice; your tax professional should interpret the documents.
 
-Compare [Flower Mound](/areas/flower-mound/), [Northlake](/areas/northlake/), [Bartonville](/areas/bartonville/), and [Copper Canyon](/areas/copper-canyon/). Explore neighboring communities across the Grapevine Lake and North DFW belt on the [areas hub](/areas/).
+## Nearby areas & related Insights
+
+Compare [Flower Mound](/areas/flower-mound/), [Northlake](/areas/northlake/), [Bartonville](/areas/bartonville/), and [Copper Canyon](/areas/copper-canyon/). Explore neighboring communities across the Grapevine Lake and North DFW belt on the [areas hub](/areas/). Related reads: [Flower Mound vs Argyle](/insights/flower-mound-vs-argyle/), [Relocating to Flower Mound and North DFW](/relocating/), [Bilingual Buyer Guide for North DFW](/insights/bilingual-buyer-guide-north-dfw/), and [Flower Mound vs Coppell](/insights/flower-mound-vs-coppell/).
 
 Ready to talk about Argyle & Lantana? [Contact Diego](/contact/) or call [(214) 833-8911](tel:+12148338911). [Hablo Español](/contacto/).
