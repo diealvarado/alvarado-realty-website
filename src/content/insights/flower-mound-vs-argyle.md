@@ -46,7 +46,7 @@ This table does not list prices, tax rates, or school ratings. Those depend on t
 
 ## How Diego helps you compare
 
-Diego Alvarado, REALTOR® with Monument Realty, works across Flower Mound, Argyle, and Lantana, TX. You and Diego will shortlist pockets, compare them on the same peak-hour route, and check HOA rules, taxing entities, and the school-zone assignment for that exact address before you write an offer. He works in English and Spanish. Call (214) 833-8911.
+Diego Alvarado, REALTOR® with Monument Realty, works across Flower Mound, Argyle, and Lantana, TX. Diego will help you shortlist pockets, compare them on the same peak-hour route, and check HOA rules, taxing entities, and the school-zone assignment for that exact address before you write an offer. He works in English and Spanish. Call (214) 833-8911.
 
 ## FAQs
 
