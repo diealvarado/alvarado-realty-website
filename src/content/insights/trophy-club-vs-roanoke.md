@@ -1,7 +1,7 @@
 ---
 title: "Trophy Club vs Roanoke: Which North DFW Fit Is Right for Your Move?"
 description: "Comparing Trophy Club and Roanoke, TX: housing mix, lots and HOAs, taxes, schools-by-address, commute, and who each fits."
-pubDate: 2026-12-02
+pubDate: 2026-12-04
 draft: false
 ---
 
