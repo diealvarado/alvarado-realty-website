@@ -29,19 +29,19 @@ Buyers and sellers in Bedford often start the conversation with the subdivision 
 
 ## Commute and daily life
 
-Bedford's strength is position: Dallas, Fort Worth, and DFW are all realistic depending on the corridor you use (183 / 121 / 360 / Loop 820 patterns). TxDOT describes SH 121/183 (Airport Freeway) as an east-west corridor through Bedford and Euless, and the City of Bedford places itself along SH-121, about five miles west of DFW International Airport. It suits households that need flexibility more than a single downtown lifestyle amenity. Drive your real peak-hour route from the specific street before you offer — this page does not invent drive times.
+Bedford's strength is position: Dallas, Fort Worth, and DFW are all realistic depending on the corridor you use (183 / 121 / 360 / Loop 820 patterns). TxDOT describes SH 121/183 (Airport Freeway) as an east-west corridor through Bedford and Euless, and the City of Bedford places itself along SH-121, about five miles west of DFW International Airport. It suits households that need flexibility more than a single downtown lifestyle amenity. Drive your real peak-hour route from the specific street before you offer.
 
 Parks such as the Central Park area (the City of Bedford lists Central Park at 1201 Central Drive) and nearby Mid-Cities retail corridors cover daily needs.
 
 ## Taxes, MUDs, and HOAs
 
-Property taxes and any municipal utility district (MUD) or special-district layers depend on the address. HOA dues, architectural rules, and rental restrictions also differ by community — some Bedford streets have an HOA and some do not. Do not assume a neighbor's bill matches yours. This page does not list tax rates or HOA fees.
+Property taxes and any municipal utility district (MUD) or special-district layers depend on the address. HOA dues, architectural rules, and rental restrictions also differ by community — some Bedford streets have an HOA and some do not. Do not assume a neighbor's bill matches yours.
 
 You and Diego will pull the current appraisal and taxing-entity list for the specific property before you write an offer or price a listing. Diego is not a financial planner and does not give legal or tax advice — confirm figures with the appraisal district and your tax professional.
 
 ## Schools: verify by address
 
-HEB ISD conversations are common in Bedford, and the district itself directs families to its maps and attendance zones. Campus assignments are still address-specific and can change. Confirm the campus for the exact property before you finalize — this page names no campuses. You and Diego will verify the assignment for any home you intend to buy or list.
+HEB ISD conversations are common in Bedford, and the district itself directs families to its maps and attendance zones. Campus assignments are still address-specific and can change. Confirm the campus for the exact property with the district before you finalize. You and Diego will verify the assignment for any home you intend to buy or list.
 
 ## Who Bedford fits
 
@@ -76,13 +76,13 @@ Both are HEB Mid-Cities peers. Euless often sits closer to the airport edge; Bed
 Coppell and Grapevine skew North DFW plus lake/airport lifestyle branding. Bedford is Mid-Cities convenience and established resale inventory. See [Moving Near DFW Airport](/insights/moving-near-dfw-airport-coppell-grapevine-bedford-euless/), [Coppell vs Grapevine](/insights/coppell-vs-grapevine/), and [Grapevine vs Trophy Club](/insights/grapevine-vs-trophy-club/).
 
 **What about schools?**  
-HEB ISD conversations are common — always confirm the campus for the exact address. Assignments can change, and this page names no campuses. HEB ISD publishes maps and attendance zones you and Diego can check before you finalize.
+HEB ISD conversations are common — always confirm the campus for the exact address. Assignments can change. HEB ISD publishes maps and attendance zones you and Diego can check before you finalize.
 
 **Is Bedford close to DFW Airport?**  
 Yes — the City of Bedford describes itself as about five miles west of DFW International Airport, with access along the SH 121 / Airport Freeway corridor. "Close" still depends on the pocket and the time of day, so test the drive from the specific home at the times you would actually travel.
 
 **How do taxes and HOAs work in Bedford?**  
-They vary by address. Confirm taxing entities, any MUD or special district, and HOA dues for the specific property. Some streets have an HOA and some do not. This page does not list figures. Diego is not a tax advisor; you and Diego will help you gather the documents, and your tax professional should interpret them.
+They vary by address. Confirm taxing entities, any MUD or special district, and HOA dues for the specific property. Some streets have an HOA and some do not. Diego is not a tax advisor; you and Diego will help you gather the documents, and your tax professional should interpret them.
 
 ## Nearby areas & related Insights
 

@@ -13,7 +13,7 @@ If you are relocating, moving up locally, or simply trying to decide which side 
 
 Flower Mound is a Denton County suburb built around **Grapevine Lake**, an extensive parks-and-trails network, and a housing mix that stretches from master-planned communities and golf neighborhoods to lake-adjacent and estate-leaning pockets. Buyers usually come for outdoor recreation close to home, a residential pace, and room to choose between very different product types under one city name.
 
-Because the town is so varied, "Flower Mound" is not one product. Communities such as Bridlewood, Wellington, The River Walk at Central Park, and Town Lake at Flower Mound deliver different days — amenity-driven, golf-oriented, walkable, or lake-focused. The [Flower Mound subdivisions guide](/areas/flower-mound/subdivisions/) covers the full approved list so you can compare them side by side.
+Because the town is so varied, "Flower Mound" is not one product. Communities such as Bridlewood, Wellington, The River Walk at Central Park, and Town Lake at Flower Mound deliver different days — amenity-driven, golf-oriented, walkable, or lake-focused. The [Flower Mound subdivisions guide](/areas/flower-mound/subdivisions/) covers the full list of communities so you can compare them side by side.
 
 [Explore Flower Mound real estate with Diego →](/areas/flower-mound/)
 
@@ -59,7 +59,7 @@ Coppell sits right next to the airport, and many Flower Mound neighborhoods are 
 No. Flower Mound is primarily in Denton County and Coppell is in Dallas County, and taxing entities, any MUD or special district, and HOA dues vary by address. Confirm them for each property.
 
 **How should we think about schools?**  
-Campus assignments are address-specific and can change. Verify the zone for any home before you finalize — this site does not invent school placements.
+Campus assignments are address-specific and can change. Always verify the school zone for the specific home with the district before you finalize.
 
 ## Related North DFW reads
 
