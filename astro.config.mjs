@@ -18,8 +18,27 @@ const subdivisionLastmodFallback = existsSync('src/data/subdivision-lastmods.jso
   ? JSON.parse(readFileSync('src/data/subdivision-lastmods.json', 'utf8'))
   : {};
 
-/** Last git commit date for a file, or the committed fallback, or null. */
+/** True when this checkout does not have full history (e.g. Netlify). */
+function isShallowRepo() {
+  try {
+    return execSync('git rev-parse --is-shallow-repository', { encoding: 'utf8' }).trim() === 'true';
+  } catch {
+    return false;
+  }
+}
+const shallowRepo = isShallowRepo();
+
+/**
+ * Last git commit date for a file, or the committed fallback, or null.
+ * On a shallow clone, `git log -- file` attributes every file to HEAD, which
+ * would move lastmods on every deploy. Prefer the committed fallback map in
+ * that case; use git only when history is complete, or when the file is not
+ * in the map (new source).
+ */
 function gitDate(file) {
+  if (shallowRepo && subdivisionLastmodFallback[file]) {
+    return subdivisionLastmodFallback[file];
+  }
   try {
     const out = execSync(`git log -1 --format=%cI -- "${file}"`, { encoding: 'utf8' }).trim();
     if (out) return new Date(out).toISOString();
