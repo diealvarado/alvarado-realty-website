@@ -7,14 +7,26 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 const buildDate = new Date().toISOString();
 
-/** Last git commit date for a file, or null. */
+/**
+ * Committed lastmods for subdivision sources (#58). Used when `git log` cannot
+ * see the file's history — Netlify (and other CI) builds often use a shallow
+ * clone, so git would otherwise return empty and lastmod would fall back to
+ * the build timestamp. Prefer live git dates when history is available; keep
+ * this map in sync when a listed file is updated.
+ */
+const subdivisionLastmodFallback = existsSync('src/data/subdivision-lastmods.json')
+  ? JSON.parse(readFileSync('src/data/subdivision-lastmods.json', 'utf8'))
+  : {};
+
+/** Last git commit date for a file, or the committed fallback, or null. */
 function gitDate(file) {
   try {
     const out = execSync(`git log -1 --format=%cI -- "${file}"`, { encoding: 'utf8' }).trim();
-    return out ? new Date(out).toISOString() : null;
+    if (out) return new Date(out).toISOString();
   } catch {
-    return null;
+    // git missing, or the file has no history in this clone
   }
+  return subdivisionLastmodFallback[file] || null;
 }
 
 /** Frontmatter updatedDate/pubDate from a content file, or null. */
@@ -32,6 +44,7 @@ function lastmodFor(url) {
   const candidates = [];
   const insight = path.match(/^insights\/(.+)$/);
   const area = path.match(/^areas\/([^/]+)$/);
+  const areaSub = path.match(/^areas\/([^/]+)\/subdivisions$/);
   // /insights/ index: newest insight pubDate/updatedDate, so it moves when a post is added (#29).
   if (path === 'insights') {
     const dir = 'src/content/insights';
@@ -53,11 +66,26 @@ function lastmodFor(url) {
     }
   }
   if (area) candidates.push(`src/content/areas/${area[1]}.md`);
+  // /areas/*/subdivisions/ (#58): do not use the shared [slug] template or the
+  // build timestamp. Prefer a dedicated page file (Flower Mound), then the
+  // city subdivision data file, then the parent city content file.
+  if (areaSub) {
+    const slug = areaSub[1];
+    candidates.push(
+      `src/pages/areas/${slug}/subdivisions.astro`,
+      `src/pages/areas/${slug}/subdivisions/index.astro`,
+    );
+    if (slug === 'flower-mound') {
+      candidates.push('src/data/flowerMoundSubdivisions.ts');
+    }
+    candidates.push(`src/data/subdivisions/${slug}.ts`, `src/content/areas/${slug}.md`);
+  }
   if (path === '') candidates.push('src/pages/index.astro');
   candidates.push(`src/pages/${path}.astro`, `src/pages/${path}/index.astro`);
   for (const f of candidates) {
     if (!existsSync(f)) continue;
-    const d = (area ? frontmatterDate(f) : null) || gitDate(f);
+    const useFrontmatter = Boolean(area) || Boolean(areaSub && f.startsWith('src/content/areas/'));
+    const d = (useFrontmatter ? frontmatterDate(f) : null) || gitDate(f);
     if (d) return d;
   }
   return buildDate;
