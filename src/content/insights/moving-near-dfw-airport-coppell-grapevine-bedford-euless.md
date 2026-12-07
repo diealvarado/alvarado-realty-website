@@ -51,7 +51,7 @@ Housing differs a little too. Bedford is mostly resale from prior decades, so or
 
 ## Subdivisions by city
 
-Many buyers start with a subdivision name. Confirm HOA rules, school assignments, and city limits by address:
+Many buyers start with a subdivision name. Names are as published in public directories, so confirm HOA rules, school assignments, and city limits by address:
 
 - [Coppell, TX Subdivisions](/areas/coppell/subdivisions/) — 58 names, such as Old Town and Coppell Greens
 - [Grapevine, TX Subdivisions](/areas/grapevine/subdivisions/) — 43 names, such as Dove Crossing and Dove Landing
