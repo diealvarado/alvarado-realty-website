@@ -56,7 +56,7 @@ Bartonville is a quiet Denton County town just west of Flower Mound and Lantana,
 They sit side by side, with different street-level feels. Bartonville is known for acreage lots and a rural-suburban pace. Flower Mound is the neighbor just to the east. Many households tour both on the same day. Start with your real peak-hour drive, then read [Flower Mound vs Argyle](/insights/flower-mound-vs-argyle/) if Argyle is also on your list.
 
 **Which neighborhoods does Diego get asked about in Bartonville?**
-Start with the 11 approved names on the [Bartonville subdivisions](/areas/bartonville/subdivisions/) page, including Deer Hollow, Eagle Ridge, Hudson Hills, Rice Ranch, and Trifecta Estates. Diego will still tour the specific subdivision and street with you — HOA rules, school assignments, and even city limits can vary by address.
+Start with the [Bartonville subdivisions](/areas/bartonville/subdivisions/) page, which covers all 11 neighborhoods, including Deer Hollow, Eagle Ridge, Hudson Hills, Rice Ranch, and Trifecta Estates. Diego will still tour the specific subdivision and street with you — HOA rules, school assignments, and even city limits can vary by address.
 
 **How do taxes, MUDs, and HOAs work in Bartonville?**
 They vary by address. Confirm taxing entities, any MUD or special district, and HOA dues for the specific property — do not rely on a townwide average or a neighbor's bill. Diego is not a tax advisor; Diego will help you gather the documents, and your tax professional should interpret them.
