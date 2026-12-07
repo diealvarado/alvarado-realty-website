@@ -23,7 +23,7 @@ Buyers and sellers in Roanoke often start the conversation with the subdivision 
 
 ## Commute and daily life
 
-Roanoke works well when your household wants an Alliance-side, Denton County base next to Trophy Club. The City of Roanoke places the town at Highway 114 and 377. Neighboring Trophy Club conversations often include reach toward Alliance and SH 114; Northlake sits in the same Denton County cluster. Drive your real peak-hour route from the specific street before you offer — this page does not invent drive times.
+Roanoke works well when your household wants an Alliance-side, Denton County base next to Trophy Club. The City of Roanoke places the town at Highway 114 and 377. Neighboring Trophy Club conversations often include reach toward Alliance and SH 114; Northlake sits in the same Denton County cluster. Drive your real peak-hour route from the specific street before you offer.
 
 If Trophy Club's golf-community feel, or Grapevine's lake and Main Street lifestyle, is also on your list, read [Grapevine vs Trophy Club](/insights/grapevine-vs-trophy-club/). For the airport-side suburbs closer to the terminals, see [Coppell vs Grapevine](/insights/coppell-vs-grapevine/).
 
@@ -35,7 +35,7 @@ You and Diego will pull the current appraisal and taxing-entity list for the spe
 
 ## Schools: verify by address
 
-School district and campus assignments in Roanoke are address-specific and can change. Confirm both the district and the campus for the exact property before you finalize — this page does not name districts or campuses. You and Diego will verify the assignment for any home you intend to buy or list.
+School district and campus assignments in Roanoke are address-specific and can change. Confirm both the district and the campus for the exact property before you finalize. You and Diego will verify the assignment for any home you intend to buy or list.
 
 ## Who Roanoke fits
 
@@ -72,10 +72,10 @@ They sit in the same North DFW conversation, with different street-level feels. 
 No — the mix includes newer builds and established neighborhoods. You and Diego will compare builder inventory and resale as different products: finish level, warranties, HOA rules, and lot context are not interchangeable. Tour both before you decide.
 
 **How do taxes and HOAs work in Roanoke?**  
-They vary by address. Confirm taxing entities, any MUD or special district, and HOA dues for the specific property — do not rely on a citywide average or a neighbor's bill. This page does not list figures. Diego is not a tax advisor; you and Diego will help you gather the documents, and your tax professional should interpret them.
+They vary by address. Confirm taxing entities, any MUD or special district, and HOA dues for the specific property — do not rely on a citywide average or a neighbor's bill. Diego is not a tax advisor; you and Diego will help you gather the documents, and your tax professional should interpret them.
 
 **What about schools in Roanoke?**  
-District and campus assignments are address-specific and can change. Verify both for the exact home before you finalize. This page does not name districts or campuses.
+District and campus assignments are address-specific and can change. Verify both for the exact home before you finalize.
 
 ## Nearby areas & related Insights
 

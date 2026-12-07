@@ -44,11 +44,11 @@ Most daily routes run along **FM 407** and connect to **I-35W** toward Fort Wort
 
 ## Taxes, MUDs, and special districts
 
-Property taxes and any MUD or special-district status **vary by address** here, as they do across North DFW. Some properties sit in different taxing entities or districts than a neighbor a short drive away. Pull the current appraisal and taxing-entity list for the specific property — this page does not quote figures.
+Property taxes and any MUD or special-district status **vary by address** here, as they do across North DFW. Some properties sit in different taxing entities or districts than a neighbor a short drive away. Pull the current appraisal and taxing-entity list for the specific property.
 
 ## Schools: verify by address
 
-Campus assignments are **address-specific and can change**. Verify the zone for the exact home with the district before you finalize — this page does not invent school placements.
+Campus assignments are **address-specific and can change**. Verify the school zone for the exact home with the district before you finalize.
 
 ## Buying in Argyle & Lantana
 
@@ -77,7 +77,7 @@ Most routes use FM 407 to reach I-35W or I-35E. Test your peak-hour drive from t
 Campus assignments are address-specific and can change — verify the zone for any home before you finalize.
 
 **How do taxes and HOAs work in Argyle and Lantana?**  
-They vary by address. Confirm taxing entities, any MUD or special district, and HOA dues for the specific property — do not rely on a citywide average or a neighbor's bill. This page does not list figures. Diego is not a financial planner and does not give legal or tax advice; your tax professional should interpret the documents.
+They vary by address. Confirm taxing entities, any MUD or special district, and HOA dues for the specific property — do not rely on a citywide average or a neighbor's bill. Diego is not a financial planner and does not give legal or tax advice; your tax professional should interpret the documents.
 
 ## Nearby areas & related Insights
 

@@ -35,7 +35,7 @@ Buyers and sellers in Highland Village often start the conversation with the sub
 
 Highland Village property taxes and any municipal utility district (MUD) or special-district layers **vary by address**. Overlapping taxing entities can differ even within the same city conversation. Do not assume a neighbor’s tax bill matches yours, and do not rely on a citywide average when you underwrite an offer or set a list price.
 
-Always pull the current appraisal and taxing-entity list for the specific property. Diego will help you verify HOA dues, architectural rules, and tax context early — without inventing figures that do not apply to your street.
+Always pull the current appraisal and taxing-entity list for the specific property. Diego will help you verify HOA dues, architectural rules, and tax context early for the specific property.
 
 ## Commute and daily life
 
@@ -54,7 +54,7 @@ Daily life is where the city earns its reputation: a calmer village cadence with
 
 Buyers and relocators get the most from Highland Village when the shortlist matches **commute, lifestyle, and product type** — village-center convenience, lakeside-leaning streets, or quieter established residential edges near Flower Mound and Lewisville. Diego helps you compare pockets honestly, flag HOA and tax questions early, and write offers with inspection and contingency discipline.
 
-Campus assignments are **address-specific and can change**. Always verify the zone for the home you intend to buy; this page does not invent school placements. If you are comparing Highland Village with Flower Mound for inventory breadth, or with [Lewisville](/areas/lewisville/) for a different price and product mix, tour both with the same morning drive in mind.
+Campus assignments are **address-specific and can change**. Always verify the school zone for the home you intend to buy with the district. If you are comparing Highland Village with Flower Mound for inventory breadth, or with [Lewisville](/areas/lewisville/) for a different price and product mix, tour both with the same morning drive in mind.
 
 For a practical side-by-side before you schedule showings, read [Flower Mound vs Highland Village](/insights/flower-mound-vs-highland-village/).
 
@@ -85,7 +85,7 @@ Highland Village often feels more compact and village-oriented. Flower Mound off
 They sit in the same Denton County / lake-belt conversation with different street-level feels and inventory spreads. Many households tour both alongside Flower Mound. Start with your real peak-hour drive, then compare village cadence vs the pocket you prefer in [Lewisville](/areas/lewisville/).
 
 **What about schools?**  
-Campus assignments are address-specific and can change. Verify the zone for any home before you finalize — this site does not invent school placements.
+Campus assignments are address-specific and can change. Always verify the school zone for the specific home with the district before you finalize.
 
 ## Nearby areas & related Insights
 

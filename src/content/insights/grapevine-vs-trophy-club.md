@@ -57,7 +57,7 @@ Neither one is better for everyone. Grapevine fits buyers who want DFW Airport a
 Grapevine sits right next to the airport, and TEXRail runs from downtown. Trophy Club is farther north, so the trip takes longer. Test the drive from the specific homes you like at the times you'd actually travel.
 
 **How do taxes, MUDs and HOAs compare?**
-They vary by address in both towns, and Trophy Club straddles Denton and Tarrant counties. Confirm the taxing entities, any MUD or special district, and HOA dues for each property. This page doesn't list figures.
+They vary by address in both towns, and Trophy Club straddles Denton and Tarrant counties. Confirm the taxing entities, any MUD or special district, and HOA dues for each property.
 
 **Who should I call to compare Grapevine and Trophy Club homes?**
 Call Diego Alvarado, REALTOR® with Monument Realty, at [(214) 833-8911](tel:+12148338911), or [start a conversation](/contact/). He works in both towns and speaks English and Spanish.
