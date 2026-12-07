@@ -11,7 +11,7 @@ order: 8
 
 Quiet Denton County town just west of Flower Mound and Lantana, known for acreage lots, a rural-suburban pace, and quick access to the Grapevine Lake corridor.
 
-Bartonville, TX sits in Denton County, just west of [Flower Mound](/areas/flower-mound/) and [Argyle & Lantana](/areas/argyle-lantana/), with [Copper Canyon](/areas/copper-canyon/) and [Double Oak](/areas/double-oak/) in the same North DFW conversation. This page does not invent drive times or add landmarks that have not already been confirmed for Bartonville itself.
+Bartonville, TX sits in Denton County, just west of [Flower Mound](/areas/flower-mound/) and [Argyle & Lantana](/areas/argyle-lantana/), with [Copper Canyon](/areas/copper-canyon/) and [Double Oak](/areas/double-oak/) in the same North DFW conversation. Confirm commute times and nearby amenities for the specific home you're considering.
 
 Because Bartonville is known for acreage lots and a rural-suburban pace, two homes with a Bartonville, TX address can still feel very different. Diego will help you tour the pocket, not only the town name — HOA rules, school assignments, and even city limits can vary by address.
 
@@ -41,9 +41,9 @@ Diego is not a financial planner and does not give legal or tax advice. Confirm 
 
 ## Taxes, MUDs & schools — verify by address
 
-Property taxes and any municipal utility district (MUD) or special-district layers depend on the address. HOA dues, architectural rules, and rental restrictions also differ by community. Do not assume a neighbor's bill matches yours. This page does not list tax or MUD figures.
+Property taxes and any municipal utility district (MUD) or special-district layers depend on the address. HOA dues, architectural rules, and rental restrictions also differ by community. Do not assume a neighbor's bill matches yours.
 
-School district and campus assignments in Bartonville are address-specific and can change. Confirm both the district and the campus for the exact property before you finalize — this page does not name districts or campuses.
+School district and campus assignments in Bartonville are address-specific and can change. Confirm both the district and the campus for the exact property before you finalize.
 
 Diego will help you pull the current appraisal and taxing-entity list for the specific property before you write an offer or price a listing. Confirm figures with the appraisal district and your tax professional.
 
@@ -59,10 +59,10 @@ They sit side by side, with different street-level feels. Bartonville is known f
 Start with the 11 approved names on the [Bartonville subdivisions](/areas/bartonville/subdivisions/) page, including Deer Hollow, Eagle Ridge, Hudson Hills, Rice Ranch, and Trifecta Estates. Diego will still tour the specific subdivision and street with you — HOA rules, school assignments, and even city limits can vary by address.
 
 **How do taxes, MUDs, and HOAs work in Bartonville?**
-They vary by address. Confirm taxing entities, any MUD or special district, and HOA dues for the specific property — do not rely on a townwide average or a neighbor's bill. This page does not list figures. Diego is not a tax advisor; Diego will help you gather the documents, and your tax professional should interpret them.
+They vary by address. Confirm taxing entities, any MUD or special district, and HOA dues for the specific property — do not rely on a townwide average or a neighbor's bill. Diego is not a tax advisor; Diego will help you gather the documents, and your tax professional should interpret them.
 
 **What about schools in Bartonville?**
-District and campus assignments are address-specific and can change. Verify both for the exact home before you finalize. This page does not name districts or campuses.
+District and campus assignments are address-specific and can change. Verify both for the exact home before you finalize.
 
 ## Nearby areas & related Insights
 
