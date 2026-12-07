@@ -8,11 +8,12 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 const buildDate = new Date().toISOString();
 
 /**
- * Committed lastmods for subdivision sources (#58). Used when `git log` cannot
- * see the file's history — Netlify (and other CI) builds often use a shallow
- * clone, so git would otherwise return empty and lastmod would fall back to
- * the build timestamp. Prefer live git dates when history is available; keep
- * this map in sync when a listed file is updated.
+ * Committed lastmods for subdivision sources (#58). Used only when this
+ * checkout is a shallow clone, or when `git log` returns nothing. A full-clone
+ * build always prefers the real git date over this JSON, so later edits
+ * (e.g. #61–#66) update lastmod even if the map is stale. Run
+ * `npm run lastmods` and commit the result after changing a listed file so
+ * shallow builds stay in sync.
  */
 const subdivisionLastmodFallback = existsSync('src/data/subdivision-lastmods.json')
   ? JSON.parse(readFileSync('src/data/subdivision-lastmods.json', 'utf8'))
@@ -36,6 +37,7 @@ const shallowRepo = isShallowRepo();
  * in the map (new source).
  */
 function gitDate(file) {
+  // Full clones always use git, never the JSON, so a newer commit updates lastmod.
   if (shallowRepo && subdivisionLastmodFallback[file]) {
     return subdivisionLastmodFallback[file];
   }
@@ -47,6 +49,51 @@ function gitDate(file) {
   }
   return subdivisionLastmodFallback[file] || null;
 }
+
+/** On a full clone, warn if the fallback JSON is behind real git dates. */
+function warnStaleSubdivisionLastmods() {
+  if (shallowRepo) return;
+  const stale = [];
+  const missing = [];
+  for (const [file, jsonIso] of Object.entries(subdivisionLastmodFallback)) {
+    if (!existsSync(file)) continue;
+    try {
+      const out = execSync(`git log -1 --format=%cI -- "${file}"`, { encoding: 'utf8' }).trim();
+      if (!out) continue;
+      const gitIso = new Date(out).toISOString();
+      if (new Date(gitIso).getTime() > new Date(jsonIso).getTime()) {
+        stale.push(`${file}: git ${gitIso} > json ${jsonIso}`);
+      }
+    } catch {
+      // ignore files we cannot date
+    }
+  }
+  const dirs = ['src/data/subdivisions', 'src/content/areas'];
+  const extras = ['src/data/flowerMoundSubdivisions.ts', 'src/pages/areas/flower-mound/subdivisions/index.astro'];
+  const candidates = [
+    ...extras,
+    ...dirs.flatMap((dir) =>
+      existsSync(dir)
+        ? readdirSync(dir)
+            .filter((n) => (dir.endsWith('subdivisions') ? n.endsWith('.ts') && n !== 'types.ts' : n.endsWith('.md')))
+            .map((n) => `${dir}/${n}`)
+        : [],
+    ),
+  ];
+  for (const file of candidates) {
+    if (existsSync(file) && !Object.prototype.hasOwnProperty.call(subdivisionLastmodFallback, file)) {
+      missing.push(file);
+    }
+  }
+  if (stale.length || missing.length) {
+    console.warn(
+      '[sitemap #58] src/data/subdivision-lastmods.json is behind git history. Run `npm run lastmods` and commit the result so shallow clones stay in sync.',
+    );
+    for (const line of stale) console.warn('  ' + line);
+    for (const line of missing) console.warn('  missing from json: ' + line);
+  }
+}
+warnStaleSubdivisionLastmods();
 
 /** Frontmatter updatedDate/pubDate from a content file, or null. */
 function frontmatterDate(file) {
