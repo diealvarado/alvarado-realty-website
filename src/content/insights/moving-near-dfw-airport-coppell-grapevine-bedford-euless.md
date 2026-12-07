@@ -51,7 +51,7 @@ Housing differs a little too. Bedford is mostly resale from prior decades, so or
 
 ## Subdivisions by city
 
-Many buyers start with a subdivision name. Names are as published in public directories, so confirm HOA rules, school assignments, and city limits by address:
+Many buyers start with a subdivision name. Confirm HOA rules, school assignments, and city limits by address:
 
 - [Coppell, TX Subdivisions](/areas/coppell/subdivisions/) — 58 names, such as Old Town and Coppell Greens
 - [Grapevine, TX Subdivisions](/areas/grapevine/subdivisions/) — 43 names, such as Dove Crossing and Dove Landing
@@ -73,16 +73,16 @@ Some relocators keep a home instead of selling. Diego offers lease listing and t
 ## FAQs
 
 **How loud is it near DFW Airport?**
-It depends on the address. Flight activity and freeway adjacency differ block by block, and this page makes no noise or flight-path claims. Stand outside at different times of day and talk to neighbors on the exact street.
+It depends on the address. Flight activity and freeway adjacency differ block by block. Stand outside at different times of day and talk to neighbors on the exact street.
 
 **How do I check the commute before I choose a city?**
-Drive your real route at the hours you will travel, to the terminal and to each office. This page does not list drive times, so test peak hours rather than rely on map averages.
+Drive your real route at the hours you will travel, to the terminal and to each office. Test peak hours rather than rely on map averages.
 
 **How do I verify schools in these cities?**
 By address. Campus assignments are address-specific and can change. HEB ISD conversations are common in Bedford and Euless, and not every Euless address falls in the same district. Check the exact property with the district before you offer.
 
 **How do taxes and MUDs work?**
-They depend on the address, not just the city. Taxing entities, any MUD or special district, and HOA dues can differ from street to street. Pull the current appraisal and taxing-entity list for the property before you write an offer. This page does not list tax rates or fees.
+They depend on the address, not just the city. Taxing entities, any MUD or special district, and HOA dues can differ from street to street. Pull the current appraisal and taxing-entity list for the property before you write an offer.
 
 ## Related reading
 
