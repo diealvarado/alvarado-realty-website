@@ -43,7 +43,7 @@ The law is statewide. Your notice and taxing units are local.
 
 **2. The cap is scheduled to end this year.** Voters approved temporary constitutional authority on November 7, 2023 (Proposition 4, H.J.R. 2). Senate Bill 2 added §23.231, effective January 1, 2024, for tax years 2024 through 2026. The statute and the constitutional provisions expire December 31, 2026. As of November 24, 2026, the Comptroller still lists that expiration. Unless the Legislature extends the law, the cap is not scheduled to apply in 2027, and a capped property can be appraised at market value under whatever law is then in effect.
 
-**3. Do not project a tax bill from this page.** Rates, exemptions, and 2027 market value are not known here. A CPA or property-tax consultant can model this from *your* 2026 notice.
+**3. Don't estimate your tax bill from general information.** Rates, exemptions, and 2027 market value vary by property. A CPA or property-tax consultant can model this from *your* 2026 notice.
 
 **4. Decide the property's job, then get tax advice on the numbers.** You and Diego will look at the real-estate path — comps, condition, and whether you want to be the landlord after a tenant moves in. Tax treatment belongs with your CPA. See [leasing and tenant placement](/leasing/), [Rent or Sell Your North DFW Home?](/insights/rent-or-sell-north-dfw/), [real estate wealth planning](/wealth-planning/), and [investor coverage](/investors/).
 
@@ -56,7 +56,7 @@ If the property qualifies, yes. Tarrant Appraisal District says no application i
 The cap starts the January 1 after the first tax year you own the property on January 1, and it ends when ownership changes. Ask your appraisal district and CPA how a 2025 or 2026 purchase is treated.
 
 **Will my 2027 appraisal jump if the cap expires?**
-Not by a number this page can invent. If the cap is not extended, 2027 appraisals can be at market value. Your bill depends on that value, exemptions, and rates — a question for your CPA.
+There's no single number that fits every property. If the cap is not extended, 2027 appraisals can be at market value. Your bill depends on that value, exemptions, and rates — a question for your CPA.
 
 **If I lease the home, will Diego manage it?**
 No. Diego offers lease listing and tenant placement only. After move-in, care of the home stays with you.

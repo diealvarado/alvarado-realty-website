@@ -37,13 +37,13 @@ Retail and services along the Mid-Cities corridors cover errands; Grapevine's do
 
 ## Taxes, MUDs, and HOAs
 
-Property taxes and any municipal utility district (MUD) or special-district layers depend on the address. The City of Euless tax information lists more than one school district among the taxing entities, and HOA dues and architectural rules also differ by community. Do not assume a neighbor's bill matches yours. This page does not list tax rates or HOA fees.
+Property taxes and any municipal utility district (MUD) or special-district layers depend on the address. The City of Euless tax information lists more than one school district among the taxing entities, and HOA dues and architectural rules also differ by community. Do not assume a neighbor's bill matches yours.
 
 You and Diego will pull the current appraisal and taxing-entity list for the specific property before you write an offer or price a listing. Diego is not a financial planner and does not give legal or tax advice — confirm figures with the appraisal district and your tax professional.
 
 ## Schools: verify by address
 
-HEB ISD conversations are common in Euless, and the district directs families to its maps and attendance zones. District and campus assignments still vary by address and can change. The City of Euless 2026–2027 tax information lists both HEB ISD and GC ISD among taxing entities, so do not assume every Euless address falls in the same district. Confirm district and campus for the exact property before you finalize — this page names no campuses.
+HEB ISD conversations are common in Euless, and the district directs families to its maps and attendance zones. District and campus assignments still vary by address and can change. The City of Euless 2026–2027 tax information lists both HEB ISD and GC ISD among taxing entities, so do not assume every Euless address falls in the same district. Confirm the district and campus for the exact property before you finalize.
 
 ## Who Euless fits
 
@@ -73,7 +73,7 @@ Diego is not a financial planner and does not give legal or tax advice. Confirm 
 
 Diego helps tenants and owners with **leasing in Euless** — finding a rental that fits your commute and budget, or getting a home you own listed and leased. Euless rentals range from established single-family streets to townhomes, and airport-edge versus interior locations can change the day-to-day feel quickly, so it pays to tour with that in mind. For owners, Diego can help you price the lease against current comparable rentals, market the home, and screen applicants. Leasing here means placing a tenant; ongoing management after move-in is not part of this service. Call (214) 833-8911 or [reach out](/contact/) — Hablo Español.
 
-This is **lease listing and tenant placement only**. The service covers Euless and all of the other North DFW cities Diego serves — see [leasing and tenant placement](/leasing/) for the full list. Diego does **not** offer property management. After the lease is signed, day-to-day care of the home stays with you. You and Diego will set written rental criteria before the listing goes live, and every applicant is evaluated against the same criteria. Diego follows federal, Texas, and local fair housing laws. **Equal Housing Opportunity.** This page does not state fees or rents.
+This is **lease listing and tenant placement only**. The service covers Euless and all of the other North DFW cities Diego serves — see [leasing and tenant placement](/leasing/) for the full list. Diego does **not** offer property management. After the lease is signed, day-to-day care of the home stays with you. You and Diego will set written rental criteria before the listing goes live, and every applicant is evaluated against the same criteria. Diego follows federal, Texas, and local fair housing laws. **Equal Housing Opportunity.**
 
 ## FAQs
 
@@ -90,7 +90,7 @@ Grapevine and Coppell are North DFW lifestyle suburbs with stronger lake/Old Tow
 Yes. Diego offers lease listing and tenant placement only — in Euless and in all of the other North DFW cities he serves: finding a rental that fits your commute and budget, or getting a home you own listed and leased. See [leasing and tenant placement](/leasing/). He does **not** offer property management. After move-in, ongoing care stays with you.
 
 **How do taxes and HOAs work in Euless?**  
-They vary by address. Confirm taxing entities, any MUD or special district, school district, and HOA dues for the specific property. The City of Euless tax information lists more than one school district among taxing entities. This page does not list figures. Diego is not a tax advisor; you and Diego will help you gather the documents, and your tax professional should interpret them.
+They vary by address. Confirm taxing entities, any MUD or special district, school district, and HOA dues for the specific property. The City of Euless tax information lists more than one school district among taxing entities. Diego is not a tax advisor; you and Diego will help you gather the documents, and your tax professional should interpret them.
 
 ## Nearby areas & related Insights
 

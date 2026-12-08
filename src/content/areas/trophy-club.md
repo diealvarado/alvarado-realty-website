@@ -35,7 +35,7 @@ Buyers and sellers in Trophy Club often start the conversation with the subdivis
 
 Trophy Club property taxes and any municipal utility district (MUD) or special-district layers **vary by address**. County and overlapping taxing entities can differ even within the same town conversation. Do not assume a neighbor’s tax bill matches yours, and do not rely on a citywide average when you underwrite an offer or set a list price.
 
-Always pull the current appraisal and taxing-entity list for the specific property. Diego will help you verify HOA dues, architectural rules, and tax context early — without inventing figures that do not apply to your street.
+Always pull the current appraisal and taxing-entity list for the specific property. Diego will help you verify HOA dues, architectural rules, and tax context early for the specific property.
 
 ## Commute and daily life
 
@@ -54,7 +54,7 @@ Daily life is where the town earns its reputation: a calmer, planned-community c
 
 Buyers and relocators get the most from Trophy Club when the shortlist matches **commute, lifestyle, and product type** — amenity-forward planned streets, updated resale, or quieter residential edges near Roanoke and Flower Mound. Diego helps you compare pockets honestly, flag HOA and tax questions early, and write offers with inspection and contingency discipline.
 
-Campus assignments are **address-specific and can change**. Always verify the zone for the home you intend to buy; this page does not invent school placements. If you are comparing Trophy Club with [Argyle & Lantana](/areas/argyle-lantana/) for lot size or a different growth-edge feel, tour both with the same morning drive in mind.
+Campus assignments are **address-specific and can change**. Always verify the school zone for the home you intend to buy with the district. If you are comparing Trophy Club with [Argyle & Lantana](/areas/argyle-lantana/) for lot size or a different growth-edge feel, tour both with the same morning drive in mind.
 
 ## Selling in Trophy Club
 
@@ -87,7 +87,7 @@ Trophy Club often feels more compact and golf-/planned-community oriented. Flowe
 They sit in the same North DFW conversation with different street-level feels and retail patterns. Many households tour both on the same day. Start with your real peak-hour drive, then compare amenity living vs the pocket you prefer in [Roanoke](/areas/roanoke/).
 
 **What about schools?**  
-Campus assignments are address-specific and can change. Verify the zone for any home before you finalize — this site does not invent school placements.
+Campus assignments are address-specific and can change. Always verify the school zone for the specific home with the district before you finalize.
 
 ## Nearby areas & related Insights
 
