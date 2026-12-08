@@ -36,7 +36,7 @@ Buyers and sellers in Lewisville often start the conversation with the subdivisi
 
 Lewisville property taxes and any municipal utility district (MUD) or special-district layers **vary by address**. Overlapping taxing entities can differ even within the same city conversation. Do not assume a neighbor’s tax bill matches yours, and do not rely on a citywide average when you underwrite an offer or set a list price.
 
-Always pull the current appraisal and taxing-entity list for the specific property. Diego will help you verify HOA dues, architectural rules, and tax context early — without inventing figures that do not apply to your street.
+Always pull the current appraisal and taxing-entity list for the specific property. Diego will help you verify HOA dues, architectural rules, and tax context early for the specific property.
 
 ## Commute and daily life
 
@@ -55,7 +55,7 @@ Daily life mixes Old Town errands, lake recreation for households that will use 
 
 Buyers and relocators get the most from Lewisville when the shortlist matches **commute, lifestyle, and product type** — Old Town character, lake-corridor recreation, freeway-adjacent convenience, or quieter established residential edges. Diego helps you compare pockets honestly, flag HOA and tax questions early, and write offers with inspection and contingency discipline.
 
-Campus assignments are **address-specific and can change**. Always verify the zone for the home you intend to buy; this page does not invent school placements. If you are comparing Lewisville with Flower Mound, Highland Village, or Coppell, tour with the same morning drive in mind.
+Campus assignments are **address-specific and can change**. Always verify the school zone for the home you intend to buy with the district. If you are comparing Lewisville with Flower Mound, Highland Village, or Coppell, tour with the same morning drive in mind.
 
 ## Selling in Lewisville
 
@@ -67,7 +67,7 @@ In a diverse resale market, presentation and comparable selection matter more th
 
 Lewisville is one of the North DFW cities where the **investor conversation is often relevant** — hold and rental theses come up frequently because product type, rehab scope, and tenant demand vary widely across the same city brand. Investors should underwrite **street by street**: rent context, repair estimates, HOA rental rules, tax/MUD obligations, and exit liquidity are not uniform.
 
-As an investor-turned-REALTOR®, Diego brings comps, repair estimates, and landlord-practical questions into the conversation before you are under contract — not only after closing. Confirm rental restrictions, HOA approval processes, and tax layers for the specific property before you write an offer. Risk flags to pressure-test early include road-noise on freeway-adjacent streets, HOA rental caps or leasing approval friction, deferred maintenance on older stock, and tax/MUD surprises that change cash flow. This page does not invent yields, cap rates, or rent guarantees — underwrite the address you actually intend to buy.
+As an investor-turned-REALTOR®, Diego brings comps, repair estimates, and landlord-practical questions into the conversation before you are under contract — not only after closing. Confirm rental restrictions, HOA approval processes, and tax layers for the specific property before you write an offer. Risk flags to pressure-test early include road-noise on freeway-adjacent streets, HOA rental caps or leasing approval friction, deferred maintenance on older stock, and tax/MUD surprises that change cash flow. Underwrite the specific address you plan to buy.
 
 ## FAQs
 
@@ -84,7 +84,7 @@ Lewisville often offers a broader price and product spread with strong freeway a
 They sit in the same Denton County / lake-belt conversation with different street-level feels. Highland Village often feels more compact and village-oriented; Lewisville usually brings more housing diversity and freeway-adjacent options. Compare [Highland Village](/areas/highland-village/) on the same tour day.
 
 **What about schools?**  
-Campus assignments are address-specific and can change. Verify the zone for any home before you finalize — this site does not invent school placements.
+Campus assignments are address-specific and can change. Always verify the school zone for the specific home with the district before you finalize.
 
 ## Nearby areas & related Insights
 

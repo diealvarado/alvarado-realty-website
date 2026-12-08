@@ -30,7 +30,7 @@ Treat Grapevine as multiple micro-markets, not one average price or one lifestyl
 
 ## Subdivisions in Grapevine
 
-Buyers and sellers in Grapevine often start the conversation with the subdivision name. Ones Diego is asked about include Austin Oaks, Belfort Addition, Box Addition, Cannon Homestead, Countryside Estates, Creekwood, Dove Crossing, Dove Landing, Dove Station, Eastwoods, Ferguson Place, Glade Crossing, Glade Hill, Glade Landing, Heatherwilde, Hidden Lake Estate, Hunters Ridge, Lake Pointe, Lakeside Estates, Lakeview Estates, Oak Creek, Park Hill Estates, Park Place, Parra Linda, Pecan Ridge, Placid Peninsula, Russwood Estates, Savannah Courts, Saybrooke, Shadow Glen, Shady Brook, Silver Lake, Silvercrest, Stone Bridge Oaks, Stone Gate, Stonewood, Tillery Commons, Town Park, Trail Lake, Vineyard Creek, Western Oaks, Winding Creek, and Woodland Hills Woodland Estates. Names are as published in public subdivision directories; HOA rules, school assignments, and even city limits can vary by address, so confirm details for the specific property. [See all 43 Grapevine subdivisions →](/areas/grapevine/subdivisions/)
+Buyers and sellers in Grapevine often start the conversation with the subdivision name. Ones Diego is asked about include Austin Oaks, Belfort Addition, Box Addition, Cannon Homestead, Countryside Estates, Creekwood, Dove Crossing, Dove Landing, Dove Station, Eastwoods, Ferguson Place, Glade Crossing, Glade Hill, Glade Landing, Heatherwilde, Hidden Lake Estates, Hunters Ridge, Lake Pointe, Lakeside Estates, Lakeview Estates, Oak Creek, Park Hill Estates, Park Place, Parra Linda, Pecan Ridge, Placid Peninsula, Russwood Estates, Savannah Courts, Saybrooke, Shadow Glen, Shady Brook, Silver Lake, Silvercrest, Stone Bridge Oaks, Stone Gate, Stonewood, Tillery Commons, Town Park, Trail Lake, Vineyard Creek, Western Oaks, Winding Creek, Woodland Estates, and Woodland Hills. Names are as published in public subdivision directories; HOA rules, school assignments, and even city limits can vary by address, so confirm details for the specific property. [See all 44 Grapevine subdivisions →](/areas/grapevine/subdivisions/)
 
 ## Lake, commute, and DFW Airport access
 
@@ -46,7 +46,7 @@ Property taxes and any municipal utility district (MUD) or special-district laye
 
 ## Schools: verify by address
 
-Campus assignments are **address-specific and can change**. Verify the zone for any Grapevine home with the district before you finalize — this page does not invent school placements.
+Campus assignments are **address-specific and can change**. Verify the school zone for any Grapevine home with the district before you finalize.
 
 ## Who Grapevine fits
 

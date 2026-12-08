@@ -30,7 +30,7 @@ If you might move back, want to keep the house in the family, or are building a 
 Metro medians are a backdrop, not your price. You and Diego will pull recent sales and leased comps near the home, and factor in condition, updates, lot, and the pocket — a [Flower Mound](/areas/flower-mound/) street does not price like a [Lewisville](/areas/lewisville/) street, and [Coppell](/areas/coppell/), [Grapevine](/areas/grapevine/), [Euless](/areas/euless/), and [Bedford](/areas/bedford/) each behave differently. For a sale-side starting point, see the [home value](/home-value/) form.
 
 **3. What will it cost to keep?**
-A rental still has a mortgage (if you have one), property taxes, insurance, HOA dues, maintenance, and vacant days between tenants. This page does not invent those figures. You and Diego can help you list the property-side costs; your CPA should review the tax treatment.
+A rental still has a mortgage (if you have one), property taxes, insurance, HOA dues, maintenance, and vacant days between tenants. You and Diego can help you list the property-side costs; your CPA should review the tax treatment.
 
 **4. Are you ready to be a landlord after the lease is signed?**
 If you lease with Diego, you and Diego will price the listing, market it, screen every applicant against the same written criteria, and prepare the lease. Once the lease is signed, day-to-day care of the home and the tenant relationship stays with you. Diego does **not** offer ongoing property management. If you do not want that role, selling may fit better. See [leasing and tenant placement](/leasing/).

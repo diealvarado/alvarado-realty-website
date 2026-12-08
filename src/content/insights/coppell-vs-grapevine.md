@@ -57,7 +57,7 @@ Both sit right next to DFW International. Grapevine adds TEXRail from downtown t
 Grapevine usually offers a wider spread: downtown character homes, lake-adjacent pockets, established family subdivisions and more typical suburban homes near the freeways. Coppell is mostly established resale neighborhoods and planned pockets. Both have HOA and non-HOA streets.
 
 **How do taxes and HOAs compare?**
-They vary by address, not just by city. Coppell is in Dallas County and Grapevine is in Tarrant County. Taxing entities, any special district and HOA dues can differ from street to street. Confirm them for each property before you write an offer. This page doesn't list figures.
+They vary by address, not just by city. Coppell is in Dallas County and Grapevine is in Tarrant County. Taxing entities, any special district and HOA dues can differ from street to street. Confirm them for each property before you write an offer.
 
 **Who should I call to compare Coppell and Grapevine homes?**
 Call Diego Alvarado, REALTOR® with Monument Realty, at [(214) 833-8911](tel:+12148338911), or [start a conversation](/contact/). He works in both cities and helps buyers and relocators compare them in English or Spanish.

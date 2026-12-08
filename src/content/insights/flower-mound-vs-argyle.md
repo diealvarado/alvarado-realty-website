@@ -34,14 +34,14 @@ Argyle and Lantana, TX sit side by side in Denton County along **FM 407**. The s
 | Commute | Routes via FM 2499, I-35E, or connectors toward SH 121 / SH 114 | Routes along FM 407 to I-35W, or east toward I-35E and Flower Mound |
 | Who it fits | You want the lake, trails, and a wide product mix | You want newer homes and open space, and will tour both Argyle and Lantana |
 
-This table does not list prices, tax rates, or school ratings. Those depend on the address.
+Prices, tax rates, and school ratings depend on the address.
 
 ## What to weigh before you tour
 
 1. **Drive the real commute.** Flower Mound patterns often use FM 2499 and I-35E; Argyle and Lantana patterns often use FM 407 to I-35W or I-35E. Test peak hour from the specific street.
 2. **Be honest about lot size versus amenities.** Acreage or a rural edge points you toward Argyle; packaged amenities toward Lantana; lake, trails, and a wider product mix toward Flower Mound.
 3. **Treat HOAs, utilities, and town limits as part of the decision.** They are not uniform. Some Argyle addresses sit outside town limits. Lantana's rules and dues are part of the monthly cost.
-4. **Taxes and any MUD or special district vary by address.** Pull the current appraisal and taxing-entity list for each property. This page does not quote figures. Diego is not a financial planner and does not give legal or tax advice.
+4. **Taxes and any MUD or special district vary by address.** Pull the current appraisal and taxing-entity list for each property. Diego is not a financial planner and does not give legal or tax advice.
 5. **Verify schools by address.** Assignments are address-specific and can change. Confirm district and campus for the exact home before you finalize.
 
 ## How Diego helps you compare
@@ -57,7 +57,7 @@ They sit side by side in Denton County along FM 407, but they offer different wa
 Neither is the right fit for everyone. Flower Mound leans toward the Grapevine Lake corridor and a wide product mix. Argyle and Lantana lean toward newer homes and open space farther northwest.
 
 **How do taxes, MUDs, and HOAs compare?**
-They vary by address, not just by city. Confirm taxing entities, any MUD or special district, and HOA dues for each home before you write an offer. This page does not list figures.
+They vary by address, not just by city. Confirm taxing entities, any MUD or special district, and HOA dues for each home before you write an offer.
 
 **What about schools, and who should I call?**
 Assignments are address-specific and can change. Verify district and campus for any home before you finalize. Call Diego Alvarado, REALTOR® with Monument Realty, at [(214) 833-8911](tel:+12148338911), or [start a conversation](/contact/). He can help in English or Spanish.
