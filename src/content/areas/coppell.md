@@ -45,7 +45,7 @@ Property taxes and any municipal utility district (MUD) or special-district laye
 
 ## Schools: verify by address
 
-Campus assignments are **address-specific and can change**. Verify the zone for any Coppell home with the district before you finalize — this page does not invent school placements.
+Campus assignments are **address-specific and can change**. Verify the school zone for any Coppell home with the district before you finalize.
 
 ## Who Coppell fits
 

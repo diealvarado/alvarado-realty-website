@@ -59,13 +59,13 @@ Diego Alvarado, REALTOR® with Monument Realty, is based in neighboring Flower M
 Neither is better for everyone. Lewisville offers more variety in housing and freeway convenience; Highland Village offers a compact, village-centered residential feel near the lake. Match the city to your commute, budget range, and weekends.
 
 **Is Lewisville a good place to buy a rental property?**  
-It can be, depending on the specific street and property. Underwrite rent context, repair costs, HOA rental rules, and taxes for the exact address — this site does not promise yields or rents.
+It can be, depending on the specific street and property. Underwrite rent context, repair costs, HOA rental rules, and taxes for the exact address.
 
 **Do taxes and MUDs work the same in both cities?**  
 No. Taxing entities, any MUD or special district, and HOA dues vary by address. Confirm them for each property you are serious about.
 
 **How should we think about schools?**  
-Campus assignments are address-specific and can change. Verify the zone for any home before you finalize — this site does not invent school placements.
+Campus assignments are address-specific and can change. Always verify the school zone for the specific home with the district before you finalize.
 
 ## Related North DFW reads
 

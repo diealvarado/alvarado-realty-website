@@ -6,7 +6,7 @@ const data: CitySubdivisions = {
   "city": "Grapevine",
   "title": "Grapevine TX Subdivisions | Diego Alvarado REALTOR®",
   "h1": "Grapevine, TX Subdivisions",
-  "intro": "A working list of 43 subdivisions in Grapevine, TX. Names are as published in public subdivision directories; HOA rules, school assignments, and city limits vary by address. Ask Diego about a specific street before you tour.",
+  "intro": "A working list of 44 subdivisions in Grapevine, TX. Names are as published in public subdivision directories; HOA rules, school assignments, and city limits vary by address. Ask Diego about a specific street before you tour.",
   "groups": [
     {
       "names": [
@@ -25,7 +25,7 @@ const data: CitySubdivisions = {
         "Glade Hill",
         "Glade Landing",
         "Heatherwilde",
-        "Hidden Lake Estate",
+        "Hidden Lake Estates",
         "Hunters Ridge",
         "Lake Pointe",
         "Lakeside Estates",
@@ -52,7 +52,8 @@ const data: CitySubdivisions = {
         "Vineyard Creek",
         "Western Oaks",
         "Winding Creek",
-        "Woodland Hills Woodland Estates"
+        "Woodland Estates",
+        "Woodland Hills"
       ]
     }
   ]
