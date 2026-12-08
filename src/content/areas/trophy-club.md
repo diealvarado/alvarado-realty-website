@@ -29,7 +29,7 @@ HOA dues, architectural review, and rental rules are **not uniform townwide**. C
 
 ## Subdivisions in Trophy Club
 
-Buyers and sellers in Trophy Club often start the conversation with the subdivision name. Ones Diego is asked about include Beldonia, Canterbury Hills, Eagles Ridge, Enclave at Trophy Club, Falcon Estates, Fox Pointe, Highlands, Hogans Glen, Lake Forest Village, Lakeside, Oak Hill, The Knoll, The Lakes, Town Center, Trophy Club 1–14, and Village West. Names are as published in public subdivision directories; HOA rules, school assignments, and even city limits can vary by address, so confirm details for the specific property. [See all 16 Trophy Club subdivisions →](/areas/trophy-club/subdivisions/)
+Buyers and sellers in Trophy Club often start the conversation with the subdivision name. Ones Diego is asked about include Beldonia, Canterbury Hills, Eagles Ridge, Enclave at Trophy Club, Falcon Estates, Fox Pointe, Highlands, Hogans Glen, Lake Forest Village, Lakeside, Oak Hill, The Knoll, The Lakes, Town Center, and Village West. Names are as published in public subdivision directories; HOA rules, school assignments, and even city limits can vary by address, so confirm details for the specific property. [See all 15 Trophy Club subdivisions →](/areas/trophy-club/subdivisions/)
 
 ## Taxes, MUDs, and HOAs
 
