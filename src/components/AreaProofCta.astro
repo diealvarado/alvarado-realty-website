@@ -1,0 +1,34 @@
+---
+import { site } from '../data/site';
+
+/**
+ * Compact above-the-fold proof + CTA strip for Tier A /areas/ pages (issue #72).
+ * Rating and count reuse the Diego-confirmed figures from ProofStrip.astro
+ * ("5.0 on Google · 25 reviews", confirmed 2026-12-04, updated to 25 in #66).
+ */
+const tierA = ['flower-mound', 'coppell', 'grapevine', 'trophy-club', 'highland-village', 'lewisville'];
+const { slug } = Astro.props as { slug: string };
+const show = tierA.includes(slug);
+const rating = '5.0';
+const reviewCount = 25;
+---
+{show && (
+  <div class="area-proof-cta">
+    <p class="area-proof-cta__proof">
+      <span class="area-proof-cta__rating">
+        <span class="area-proof-cta__stars" aria-hidden="true">★★★★★</span>
+        <strong>{rating}</strong> on Google <span aria-hidden="true">·</span> {reviewCount} reviews
+      </span>
+      <span class="area-proof-cta__links">
+        <a href={site.gbp} target="_blank" rel="noopener noreferrer">Google Maps reviews</a>
+        <span aria-hidden="true">·</span>
+        <a href={site.zillowReviews} target="_blank" rel="noopener noreferrer">Zillow reviews</a>
+      </span>
+    </p>
+    <div class="area-proof-cta__actions">
+      <a class="btn btn-light" href={site.phoneHref}>Call {site.phone}</a>
+      <a class="btn btn-outline-light" href="/contact/">Consult</a>
+      <a class="area-proof-cta__es" href="/contacto/" lang="es">Hablo Español</a>
+    </div>
+  </div>
+)}
