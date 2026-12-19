@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
 import { getCollection } from 'astro:content';
 import ProofStrip from '../../components/ProofStrip.astro';
 import { site } from '../../data/site';
@@ -9,6 +10,7 @@ const areas = (await getCollection('areas')).sort((a, b) => a.data.order - b.dat
   title="Service Areas | Diego Alvarado REALTOR®"
   description="Flower Mound, Coppell, Grapevine Lake towns, and North DFW communities served by Diego Alvarado."
 >
+  <BreadcrumbJsonLd items={[{ name: 'Home', path: '/' }, { name: 'Areas', path: '/areas/' }]} />
   <section class="page-hero"><div class="container">
     <p class="eyebrow">Areas</p>
     <h1>Flower Mound & North DFW</h1>

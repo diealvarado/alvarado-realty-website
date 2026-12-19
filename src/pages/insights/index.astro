@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
 import { getCollection } from 'astro:content';
 import { formatPubDate } from '../../utils/formatPubDate';
 const posts = (await getCollection('insights'))
@@ -7,6 +8,7 @@ const posts = (await getCollection('insights'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 <BaseLayout title="Insights | Diego Alvarado" description="North DFW real estate insights from Diego Alvarado — city comparisons, buyer/seller guides, and local notes.">
+  <BreadcrumbJsonLd items={[{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights/' }]} />
   <section class="page-hero"><div class="container">
     <p class="eyebrow">Insights</p>
     <h1>Guides & market notes</h1>

@@ -2,6 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import { formatPubDate } from '../../utils/formatPubDate';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
+import { site } from '../../data/site';
+import { personId } from '../../components/JsonLd.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('insights');
@@ -9,8 +12,37 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
+const pageUrl = new URL(`/insights/${post.id}/`, site.url).toString();
+// Insights store only pubDate; the sitemap uses it as lastmod too, so dateModified matches.
+const published = post.data.pubDate.toISOString().slice(0, 10);
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${pageUrl}#article`,
+  headline: post.data.title,
+  description: post.data.description,
+  url: pageUrl,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+  image: `${site.url}/og-default.svg`,
+  datePublished: published,
+  dateModified: published,
+  inLanguage: 'en',
+  author: {
+    '@type': 'Person',
+    '@id': personId,
+    name: site.name,
+    url: `${site.url}/about/`,
+  },
+  publisher: { '@type': 'Person', '@id': personId, name: site.name, url: site.url },
+};
 ---
 <BaseLayout title={`${post.data.title} | Diego Alvarado`} description={post.data.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(article)} />
+  <BreadcrumbJsonLd items={[
+    { name: 'Home', path: '/' },
+    { name: 'Insights', path: '/insights/' },
+    { name: post.data.title, path: `/insights/${post.id}/` },
+  ]} />
   <section class="page-hero"><div class="container" style="max-width:42rem;">
     <p class="eyebrow">Insights</p>
     <h1>{post.data.title}</h1>

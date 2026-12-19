@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import { cityImages, defaultCityImage } from '../../data/cityImages';
 import ProofStrip from '../../components/ProofStrip.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
 
 export async function getStaticPaths() {
   const areas = await getCollection('areas');
@@ -14,6 +15,11 @@ const { Content } = await render(area);
 const hero = cityImages[area.id] ?? defaultCityImage;
 ---
 <BaseLayout title={area.data.title} description={area.data.description}>
+  <BreadcrumbJsonLd items={[
+    { name: 'Home', path: '/' },
+    { name: 'Areas', path: '/areas/' },
+    { name: area.data.name, path: `/areas/${area.id}/` },
+  ]} />
   <section class="area-hero">
     <img class="area-hero__img" src={hero} alt={`${area.data.name}, Texas`} />
     <div class="area-hero__shade"></div>
