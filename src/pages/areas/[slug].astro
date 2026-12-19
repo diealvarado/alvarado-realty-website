@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import { cityImages, defaultCityImage } from '../../data/cityImages';
 import ProofStrip from '../../components/ProofStrip.astro';
+import AreaProofCta from '../../components/AreaProofCta.astro';
 
 export async function getStaticPaths() {
   const areas = await getCollection('areas');
@@ -20,6 +21,7 @@ const hero = cityImages[area.id] ?? defaultCityImage;
     <div class="container area-hero__content">
       <p class="eyebrow">{area.data.county}</p>
       <h1>{area.data.name}</h1>
+      <AreaProofCta slug={area.id} />
       <p>{area.data.description}</p>
     </div>
   </section>
