@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  items: { name: string; path: string }[];
+}
+const { items } = Astro.props;
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.name,
+    item: new URL(item.path, site.url).toString(),
+  })),
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(data)} />

@@ -1,8 +1,29 @@
 ---
-import { site } from '../data/site';
+import { site, cities, findMeLinks } from '../data/site';
+
+/** Stable entity id so Article.author can reference the same Person on every page. */
+export const personId = `${site.url}/#person`;
+
+// Profile URLs already published on the site (homepage/contact "Find me" row), without referral tracking params.
+const profileUrl = (label: string) => {
+  const link = findMeLinks.find((l) => l.label === label);
+  return link ? link.href.split('?')[0] : null;
+};
+const sameAs = [
+  site.gbp,
+  site.zillowReviews,
+  site.social.instagram,
+  site.social.facebook,
+  site.social.linkedin,
+  profileUrl('Realtor.com'),
+  profileUrl('Monument Realty'),
+  profileUrl('BiggerPockets'),
+].filter((u, i, arr): u is string => Boolean(u) && arr.indexOf(u) === i);
+
 const data = {
   '@context': 'https://schema.org',
   '@type': ['Person', 'RealEstateAgent'],
+  '@id': personId,
   name: site.name,
   url: site.url,
   image: `${site.url}/og-default.svg`,
@@ -10,6 +31,18 @@ const data = {
   telephone: site.phone,
   jobTitle: 'REALTOR®',
   worksFor: { '@type': 'RealEstateAgent', name: site.brokerage },
+  identifier: {
+    '@type': 'PropertyValue',
+    propertyID: 'Texas Real Estate Commission license',
+    value: site.license,
+  },
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'license',
+    name: 'Texas Real Estate License',
+    identifier: `TX #${site.license}`,
+    recognizedBy: { '@type': 'GovernmentOrganization', name: 'Texas Real Estate Commission' },
+  },
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.address.street,
@@ -18,15 +51,10 @@ const data = {
     postalCode: site.address.zip,
     addressCountry: 'US',
   },
-  areaServed: [
-    'Flower Mound TX',
-    'Highland Village TX',
-    'Lewisville TX',
-    'Grapevine TX',
-    'North Dallas Fort Worth',
-  ],
+  // All 14 service cities, same list and order as /llms.txt.
+  areaServed: cities.map((c) => ({ '@type': 'City', name: c.name })),
   knowsLanguage: ['en', 'es'],
-  sameAs: [site.gbp, site.zillowReviews, site.social.instagram, site.social.facebook, site.social.linkedin],
+  sameAs,
 };
 ---
 <script type="application/ld+json" set:html={JSON.stringify(data)} />
