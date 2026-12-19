@@ -309,3 +309,20 @@ p{margin:0 0 1rem;color:var(--ink-soft)}
   .proof-strip__quotes{grid-template-columns:repeat(3,1fr)}
   .proof-strip__quote p{font-size:.92rem}
 }
+
+
+/* Tier A area pages: compact proof + CTA strip directly below the H1 (issue #72) */
+.area-proof-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;margin:.35rem 0 1rem}
+.area-proof-cta__proof{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .7rem;color:#fff;font-size:.95rem}
+.area-proof-cta__rating{white-space:nowrap}
+.area-proof-cta__rating strong{font-family:var(--display);font-size:1.25rem;color:#fff}
+.area-proof-cta__stars{color:var(--gold,#c4a574);letter-spacing:.05em;margin-right:.25rem;font-size:.9rem}
+.area-proof-cta__links{font-size:.85rem;white-space:nowrap}
+.area-proof-cta__links a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.area-proof-cta__links a:hover{color:var(--gold,#c4a574)}
+.area-proof-cta__links span{color:rgba(255,255,255,.6);margin:0 .2rem}
+.area-proof-cta__actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+.area-proof-cta__actions .btn{padding:.6rem 1.05rem;font-size:.74rem}
+.area-proof-cta__es{color:#fff;font-size:.85rem;font-weight:600;text-decoration:underline;text-underline-offset:2px;margin-left:.2rem}
+.area-proof-cta__es:hover{color:var(--gold,#c4a574)}
+@media(max-width:600px){.area-proof-cta{gap:.6rem;margin:.25rem 0 .9rem}.area-proof-cta__actions .btn{flex:1 1 auto;min-height:44px}}
