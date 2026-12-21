@@ -13,12 +13,14 @@ interface Props {
   noindex?: boolean;
   /** Set false to leave Google Analytics off a page (e.g. admin pages). */
   analytics?: boolean;
+  /** Page language for <html lang>. Defaults to English; /contacto/ passes "es". */
+  lang?: 'en' | 'es';
 }
-const { title = site.title, description = site.description, noindex = false, analytics = true } = Astro.props;
+const { title = site.title, description = site.description, noindex = false, analytics = true, lang = 'en' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
