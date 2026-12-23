@@ -19,6 +19,8 @@ Alvarado Realty Group keeps public pages in English so search results, listings 
 
 Call [(214) 833-8911](tel:+12148338911) or start on the [Hablo Español / contacto](/contacto/) page. English contact is also available at [/contact/](/contact/) if that fits better.
 
+¿Prefiere leer en español? Vea la [Guía para Comprar Casa en el Norte de DFW](/insights/guia-comprar-casa-norte-dfw/), la versión en español de esta guía.
+
 ## Who this guide is for
 
 This fit is common when:

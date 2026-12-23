@@ -15,6 +15,48 @@ const { Content } = await render(post);
 const pageUrl = new URL(`/insights/${post.id}/`, site.url).toString();
 // Insights store only pubDate; the sitemap uses it as lastmod too, so dateModified matches.
 const published = post.data.pubDate.toISOString().slice(0, 10);
+// Spanish insights (#84) are listed by slug so the content schema stays unchanged.
+const spanishInsights = new Set(['guia-comprar-casa-norte-dfw']);
+const lang: 'en' | 'es' = spanishInsights.has(post.id) ? 'es' : 'en';
+const pubDateLabel =
+  lang === 'es'
+    ? post.data.pubDate.toLocaleDateString('es-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+    : formatPubDate(post.data.pubDate);
+
+// FAQPage JSON-LD is built from the visible "## Preguntas frecuentes" section so it always matches the page.
+function plainText(md: string): string {
+  return md
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function parseFaqs(body: string): { question: string; answer: string }[] {
+  const section = body.split(/^## Preguntas frecuentes\s*$/m)[1];
+  if (!section) return [];
+  const untilNext = section.split(/^## /m)[0];
+  const faqs: { question: string; answer: string }[] = [];
+  const re = /^\*\*(.+?)\*\*\s*\n([\s\S]*?)(?=^\*\*|(?![\s\S]))/gm;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(untilNext)) !== null) {
+    faqs.push({ question: plainText(m[1]), answer: plainText(m[2]) });
+  }
+  return faqs;
+}
+const faqs = lang === 'es' ? parseFaqs(post.body ?? '') : [];
+const faqPage = faqs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      inLanguage: lang,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    }
+  : null;
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -26,7 +68,7 @@ const article = {
   image: `${site.url}/og-default.svg`,
   datePublished: published,
   dateModified: published,
-  inLanguage: 'en',
+  inLanguage: lang,
   author: {
     '@type': 'Person',
     '@id': personId,
@@ -36,17 +78,18 @@ const article = {
   publisher: { '@type': 'Person', '@id': personId, name: site.name, url: site.url },
 };
 ---
-<BaseLayout title={`${post.data.title} | Diego Alvarado`} description={post.data.description}>
+<BaseLayout title={`${post.data.title} | Diego Alvarado`} description={post.data.description} lang={lang}>
   <script type="application/ld+json" set:html={JSON.stringify(article)} />
+  {faqPage && <script type="application/ld+json" set:html={JSON.stringify(faqPage)} />}
   <BreadcrumbJsonLd items={[
     { name: 'Home', path: '/' },
     { name: 'Insights', path: '/insights/' },
     { name: post.data.title, path: `/insights/${post.id}/` },
   ]} />
   <section class="page-hero"><div class="container" style="max-width:42rem;">
-    <p class="eyebrow">Insights</p>
+    <p class="eyebrow">{lang === 'es' ? 'Guías' : 'Insights'}</p>
     <h1>{post.data.title}</h1>
-    <p class="hint">{formatPubDate(post.data.pubDate)}</p>
+    <p class="hint">{pubDateLabel}</p>
   </div></section>
   <section class="section" style="padding-top:0;"><div class="container prose" style="max-width:42rem;">
     <Content />
