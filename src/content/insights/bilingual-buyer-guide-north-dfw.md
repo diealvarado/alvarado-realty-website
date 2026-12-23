@@ -5,13 +5,13 @@ pubDate: 2026-10-02
 draft: false
 ---
 
-Buying in North DFW is easier when everyone in the household understands the process — not just the purchase agreement. Diego Alvarado works with bilingual families across Flower Mound, Lewisville, Coppell, Grapevine, and nearby suburbs. The site stays in English; Spanish support is available in person, on calls, and through [Hablo Español](/contacto/).
+Buying in North DFW is easier when everyone in the household understands the process — not just the purchase agreement. Diego Alvarado works with bilingual families across Flower Mound, Lewisville, Coppell, Grapevine, and nearby suburbs. Spanish support is available in person, on calls, and through [Hablo Español](/contacto/).
 
 This guide is for relocators, first-time buyers, and multi-generational households who want clear English materials *and* a REALTOR® who can explain steps, tradeoffs, and paperwork in Spanish when that helps.
 
 ## How Hablo Español works here
 
-Alvarado Realty Group keeps public pages in English so search results, listings context, and shareable links stay consistent for employers, lenders, and relocating partners. When Spanish helps your household, Diego can:
+This guide is written in English so search results, listings context, and shareable links stay consistent for employers, lenders, and relocating partners. When Spanish helps your household, Diego can:
 
 - Walk through offers, inspections, and closing timelines in Spanish
 - Join lender or title conversations so vocabulary does not get lost mid-call
@@ -72,7 +72,7 @@ Households that want English site materials and Spanish conversation support —
 Always verify campus assignment by the specific address. Boundaries shift, and city marketing does not replace the district’s official lookup. Diego can help you ask the right questions; the final school confirmation stays address-based.
 
 **Do we need a Spanish-only website to work with Diego?**  
-No. The site stays English for consistency. Spanish support runs through Hablo Español conversations, calls, and [contacto](/contacto/) — not a separate Spanish article library.
+No. Spanish support runs through Hablo Español conversations, calls, and [contacto](/contacto/), and you can also read the dedicated Spanish guide, [Guía para Comprar Casa en el Norte de DFW](/insights/guia-comprar-casa-norte-dfw/).
 
 **Flower Mound or Coppell first if we are new to North DFW?**  
 Start with commute and lifestyle, then tour. Lake-corridor and Denton County options often lead with Flower Mound; airport / Dallas-leaning routes often lead with Coppell. Side-by-sides that help: [Flower Mound vs Highland Village](/insights/flower-mound-vs-highland-village/) and [Coppell vs Grapevine](/insights/coppell-vs-grapevine/).
