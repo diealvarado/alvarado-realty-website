@@ -43,7 +43,26 @@ function parseFaqs(body: string): { question: string; answer: string }[] {
   }
   return faqs;
 }
-const faqs = lang === 'es' ? parseFaqs(post.body ?? '') : [];
+// English insights that use a "## Frequently Asked Questions" heading with "###" questions (#85).
+// Listed by slug, like spanishInsights, so existing English insights keep their current JSON-LD.
+const englishFaqInsights = new Set(['avoid-foreclosure-texas-dfw-homeowner-options']);
+function parseEnglishFaqs(body: string): { question: string; answer: string }[] {
+  const section = body.split(/^## Frequently Asked Questions\s*$/m)[1];
+  if (!section) return [];
+  const untilNext = section.split(/^## /m)[0];
+  const faqs: { question: string; answer: string }[] = [];
+  const parts = untilNext.split(/^### (.+)$/m);
+  for (let i = 1; i < parts.length; i += 2) {
+    faqs.push({ question: plainText(parts[i]), answer: plainText(parts[i + 1] ?? '') });
+  }
+  return faqs;
+}
+const faqs =
+  lang === 'es'
+    ? parseFaqs(post.body ?? '')
+    : englishFaqInsights.has(post.id)
+      ? parseEnglishFaqs(post.body ?? '')
+      : [];
 const faqPage = faqs.length
   ? {
       '@context': 'https://schema.org',
