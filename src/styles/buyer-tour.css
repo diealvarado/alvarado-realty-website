@@ -158,3 +158,36 @@ html,body{overflow-x:hidden}
   .bt-highlights-text{color:#000}
   .bt-badge.bt-time{background:#fff;color:#000;border-color:#666}
 }
+
+/* v4: structured Disclosures & highlights bullets */
+.bt-highlights .bt-hl-block{margin:.55rem 0 0;min-width:0}
+.bt-highlights .bt-hl-block:first-of-type{margin-top:.15rem}
+.bt-hl-sub{font-family:var(--font);font-size:.95rem;font-weight:700;color:var(--navy);margin:0 0 .3rem;letter-spacing:0;text-transform:none;line-height:1.35;overflow-wrap:anywhere}
+.bt-hl-list{margin:0;padding:0 0 0 1.15rem;color:var(--ink);line-height:1.45}
+.bt-hl-list li{margin:.22rem 0;padding:0;overflow-wrap:anywhere;word-break:break-word}
+.bt-hl-list li::marker{color:var(--accent)}
+
+/* v4: private agent notes editor (Agent View only) */
+.bt-agent-note{margin-top:1.1rem;border:1px dashed #c4a574;background:#fdfaf4;border-radius:12px;padding:1rem 1.1rem;min-width:0}
+.bt-agent-note h3{font-family:var(--font);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#8a6a34;margin:0 0 .35rem}
+.bt-agent-note-hint{margin:0 0 .5rem;font-size:.82rem;color:var(--muted)}
+.bt-agent-note-input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;background:#fff;resize:vertical;min-height:5rem}
+.bt-agent-note-save{width:100%;margin-top:.6rem;min-height:44px}
+.bt-agent-note-save:disabled,.bt-agent-note-input:disabled{opacity:.65;cursor:progress}
+.bt-agent-note-status{margin:.5rem 0 0;font-size:.82rem;color:var(--muted);min-height:1.2em}
+.bt-agent-note-status.ok{color:var(--accent-hover)}
+.bt-agent-note-status.err{color:#a12a1f}
+.bt-agent-note-print{display:none}
+@media (max-width:640px){
+  .bt-agent-note{padding:.85rem .8rem}
+  .bt-hl-list{padding-left:1.05rem}
+}
+@media print{
+  .bt-highlights .bt-hl-block{break-inside:avoid;page-break-inside:avoid}
+  .bt-hl-sub,.bt-hl-list,.bt-hl-list li{color:#000}
+  .bt-agent-note-controls,.bt-agent-note-status{display:none !important}
+  .bt-agent-note{background:#fff;border-color:#bbb;padding:.5rem .8rem}
+  .bt-agent-note-print{display:block;margin:.2rem 0;color:#000;white-space:pre-line;overflow-wrap:anywhere}
+  .bt-agent-note-print[hidden]{display:none}
+  .bt-agent-note:has(.bt-agent-note-print[hidden]){display:none}
+}

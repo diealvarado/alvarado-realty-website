@@ -39,6 +39,8 @@ import '../../styles/buyer-tour.css';
 </BaseLayout>
 
 <script>
+  import { buildDisclosures } from '../../scripts/buyer-tour-disclosures.js';
+
   type Home = Record<string, unknown>;
 
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
@@ -382,10 +384,8 @@ import '../../styles/buyer-tour.css';
     // Client-safe Seller's Disclosure notes / property highlights (text only, never HTML).
     const highlights = str(h['Disclosures / Highlights']);
     if (highlights) {
-      const sec = el('section', 'bt-highlights');
-      sec.append(el('h3', undefined, 'Disclosures & highlights'));
-      sec.append(el('p', 'bt-highlights-text', highlights));
-      card.append(sec);
+      const sec = buildDisclosures(highlights);
+      if (sec) card.append(sec);
     }
 
     card.append(ratingWidget(h, index));
