@@ -46,6 +46,24 @@ function parseFaqs(body: string): { question: string; answer: string }[] {
 // English insights that use a "## Frequently Asked Questions" heading with "###" questions (#85).
 // Listed by slug, like spanishInsights, so existing English insights keep their current JSON-LD.
 const englishFaqInsights = new Set(['avoid-foreclosure-texas-dfw-homeowner-options']);
+// English insight whose approved copy uses "## FAQs" with bold questions (#87).
+const boldFaqInsights = new Set(['lease-listing-vs-property-management-dfw']);
+function parseBoldFaqs(body: string): { question: string; answer: string }[] {
+  const section = body.split(/^## FAQs\s*$/m)[1];
+  if (!section) return [];
+  const untilNext = section.split(/^## /m)[0];
+  const faqs: { question: string; answer: string }[] = [];
+  const re = /^\*\*(.+?)\*\*\s*\n([\s\S]*?)(?=^\*\*|(?![\s\S]))/gm;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(untilNext)) !== null) {
+    faqs.push({ question: smartPunct(plainText(m[1])), answer: smartPunct(plainText(m[2])) });
+  }
+  return faqs;
+}
+// Markdown renders straight apostrophes as typographic ones; mirror that so FAQPage text matches the visible FAQs.
+function smartPunct(s: string): string {
+  return s.replace(/(\w)'(\w)/g, '$1’$2');
+}
 function parseEnglishFaqs(body: string): { question: string; answer: string }[] {
   const section = body.split(/^## Frequently Asked Questions\s*$/m)[1];
   if (!section) return [];
@@ -62,7 +80,9 @@ const faqs =
     ? parseFaqs(post.body ?? '')
     : englishFaqInsights.has(post.id)
       ? parseEnglishFaqs(post.body ?? '')
-      : [];
+      : boldFaqInsights.has(post.id)
+        ? parseBoldFaqs(post.body ?? '')
+        : [];
 const faqPage = faqs.length
   ? {
       '@context': 'https://schema.org',
