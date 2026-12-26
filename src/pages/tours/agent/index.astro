@@ -251,6 +251,15 @@ import '../../../styles/buyer-tour.css';
     const comments = str(h['Comments']);
     if (comments) card.append(el('p', 'bt-notes', comments));
 
+    // Seller's Disclosure notes / property highlights (also shown on Client View). Text only.
+    const highlights = str(h['Disclosures / Highlights']);
+    if (highlights) {
+      const sec = el('section', 'bt-highlights');
+      sec.append(el('h3', undefined, 'Disclosures & highlights'));
+      sec.append(el('p', 'bt-highlights-text', highlights));
+      card.append(sec);
+    }
+
     const foot = el('div', 'bt-foot');
     const link = safeHttps(h['OneHome Link'], true);
     if (link) {
@@ -292,13 +301,15 @@ import '../../../styles/buyer-tour.css';
     row('Date requested', str(h['Date Requested']));
     // Agent-only valuations (sheet columns AC / AD). Never shown on Client View.
     row('Zestimate', valuation(h['Zestimate']));
+    // MLS AVM may include a range, e.g. "$315,600 (range $295,000–$336,000)"; valuation() keeps such strings as-is.
     row('MLS AVM', valuation(h['MLS AVM']));
     row('Client notes', str(h['Client Notes']));
     // Any other agent-only columns the sheet adds later (not already shown, not client fields).
     const shown = new Set(['#', 'MLS #', 'Address', 'Bd', 'Ba', 'Sqft', 'CDOM', 'Original Price', 'Current Price', 'Comments',
       'Rating', 'Go/No Go', 'Price When Toured', 'Status', 'Contract Status', 'OneHome Link', 'Year Built', 'Lot Size',
       'HOA / MUD', 'Last Updated', 'tour_time', 'Tour on', 'Confirmation Status', 'Access / Lockbox', 'Listing Agent',
-      'Showing Agent', 'Next Action', 'Source', 'Date Requested', 'Zestimate', 'MLS AVM', 'Client Notes']);
+      'Showing Agent', 'Next Action', 'Source', 'Date Requested', 'Zestimate', 'MLS AVM', 'Client Notes',
+      'Disclosures / Highlights']);
     for (const k of Object.keys(h)) {
       if (shown.has(k)) continue;
       const v = h[k];

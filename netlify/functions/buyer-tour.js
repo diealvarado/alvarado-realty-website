@@ -20,11 +20,14 @@ const SLUG_RE = /^[a-z0-9-]{1,120}$/i;
 // Agent-only columns such as 'Zestimate' (AC), 'MLS AVM' (AD), 'Comments' (internal origin/tracker notes),
 // lockbox codes, and listing agent info are deliberately NOT listed here, so they are always stripped
 // from Client View responses. 'Client Notes' (the client's own comments) stays in Client View.
+// v5: 'Tour on' / 'tour_time' (stop times) and 'Disclosures / Highlights' (client-safe Seller's Disclosure
+// notes and property highlights) are shown in Client View too.
 export const CLIENT_HOME_FIELDS = [
   '#', 'MLS #', 'Address', 'Bd', 'Ba', 'Sqft', 'CDOM',
   'Original Price', 'Current Price', 'Rating', 'Go/No Go',
   'Price When Toured', 'Status', 'Contract Status', 'OneHome Link',
   'Year Built', 'Lot Size', 'HOA / MUD', 'Last Updated', 'Client Notes',
+  'Tour on', 'tour_time', 'Disclosures / Highlights',
 ];
 const CLIENT_TOUR_FIELDS = ['slug', 'client_name', 'tour_date', 'area', 'home_count'];
 

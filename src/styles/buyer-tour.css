@@ -141,3 +141,20 @@ html,body{overflow-x:hidden}
   .bt-foot .bt-btn{width:100%}
   .bt-agent{padding:.85rem .8rem}
 }
+
+/* v3: stop-time badge, Disclosures / Highlights, long MLS AVM strings on phones */
+.bt-badge.bt-time{background:var(--navy);color:#fff;border-color:var(--navy);letter-spacing:.02em}
+.bt-highlights{margin:1rem 0 0;padding:.8rem 1rem;border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--bg);border-radius:0 10px 10px 0;min-width:0}
+.bt-highlights h3{font-family:var(--font);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .35rem}
+.bt-highlights-text{margin:0;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;word-break:break-word;line-height:1.5}
+.bt-agent dd,.bt-agent dd .bt-code,.bt-pill,.bt-badge{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.bt-agent dd .bt-code{white-space:pre-wrap}
+@media (max-width:640px){
+  .bt-highlights{padding:.7rem .8rem}
+  .bt-agent dl{grid-template-columns:1fr}
+}
+@media print{
+  .bt-highlights{display:block;background:#fff;border-color:#bbb;break-inside:avoid;page-break-inside:avoid}
+  .bt-highlights-text{color:#000}
+  .bt-badge.bt-time{background:#fff;color:#000;border-color:#666}
+}
