@@ -14,6 +14,8 @@ import crypto from 'node:crypto';
 const SLUG_RE = /^[a-z0-9-]{1,120}$/i;
 
 // Client View whitelist (defense in depth: anything else the feed returns is dropped).
+// Agent-only columns such as 'Zestimate' (AC), 'MLS AVM' (AD), lockbox codes, and listing agent info are
+// deliberately NOT listed here, so they are always stripped from Client View responses.
 export const CLIENT_HOME_FIELDS = [
   '#', 'MLS #', 'Address', 'Bd', 'Ba', 'Sqft', 'CDOM',
   'Original Price', 'Current Price', 'Comments', 'Rating', 'Go/No Go',

@@ -74,6 +74,17 @@ import '../../../styles/buyer-tour.css';
     return Number.isFinite(n) && n > 0 ? n : null;
   }
   const fmtMoney = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+  /** Agent-only valuation: USD if plain numeric, unchanged if already formatted, '' if blank. */
+  function valuation(v: unknown): string {
+    if (typeof v === 'number') return Number.isFinite(v) && v > 0 ? fmtMoney(v) : '';
+    const s = str(v);
+    if (!s) return '';
+    if (/^\d+(\.\d+)?$/.test(s)) {
+      const n = Number(s);
+      return n > 0 ? fmtMoney(n) : '';
+    }
+    return s;
+  }
   const priceText = (v: unknown) => {
     const n = money(v);
     return n != null ? fmtMoney(n) : str(v);
@@ -279,11 +290,14 @@ import '../../../styles/buyer-tour.css';
     row('Next action', str(h['Next Action']));
     row('Source', str(h['Source']));
     row('Date requested', str(h['Date Requested']));
+    // Agent-only valuations (sheet columns AC / AD). Never shown on Client View.
+    row('Zestimate', valuation(h['Zestimate']));
+    row('MLS AVM', valuation(h['MLS AVM']));
     // Any other agent-only columns the sheet adds later (not already shown, not client fields).
     const shown = new Set(['#', 'MLS #', 'Address', 'Bd', 'Ba', 'Sqft', 'CDOM', 'Original Price', 'Current Price', 'Comments',
       'Rating', 'Go/No Go', 'Price When Toured', 'Status', 'Contract Status', 'OneHome Link', 'Year Built', 'Lot Size',
       'HOA / MUD', 'Last Updated', 'tour_time', 'Tour on', 'Confirmation Status', 'Access / Lockbox', 'Listing Agent',
-      'Showing Agent', 'Next Action', 'Source', 'Date Requested']);
+      'Showing Agent', 'Next Action', 'Source', 'Date Requested', 'Zestimate', 'MLS AVM']);
     for (const k of Object.keys(h)) {
       if (shown.has(k)) continue;
       const v = h[k];
