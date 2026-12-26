@@ -126,7 +126,7 @@ import '../../styles/buyer-tour.css';
   }
 
 
-  // ---- Client rating widget (1-10, Go / Maybe / No Go, optional client notes) ----
+  // ---- Client rating widget (1-4, Go / Maybe / No Go, optional client notes) ----
   const tourSlug = () => (new URLSearchParams(location.search).get('t') || '').trim();
 
   function normGo(v: string) {
@@ -141,7 +141,7 @@ import '../../styles/buyer-tour.css';
     const mls = str(h['MLS #']);
     const address = str(h['Address']);
     let rating = str(h['Rating']);
-    if (!/^([1-9]|10)$/.test(rating)) rating = '';
+    if (!/^[1-4]$/.test(rating)) rating = '';
     let go = normGo(str(h['Go/No Go']));
     let notes = str(h['Client Notes']);
 
@@ -153,7 +153,7 @@ import '../../styles/buyer-tour.css';
 
     const refreshPrint = () => {
       const parts: string[] = [];
-      parts.push('Your rating: ' + (rating ? rating + ' / 10' : 'not rated'));
+      parts.push('Your rating: ' + (rating ? rating + ' / 4' : 'not rated'));
       if (go) parts.push(go);
       printLine.textContent = parts.join(' · ');
       printNotes.textContent = notes ? 'Your notes: ' + notes : '';
@@ -204,8 +204,8 @@ import '../../styles/buyer-tour.css';
       }
     }
 
-    // Rating 1-10
-    const rLabel = el('p', 'bt-rate-label', 'Rate this home (1–10)');
+    // Rating 1-4
+    const rLabel = el('p', 'bt-rate-label', 'Rate this home (1–4)');
     rLabel.id = 'bt-rate-label-' + index;
     const bar = el('div', 'bt-rate-bar');
     bar.setAttribute('role', 'group');
@@ -220,11 +220,11 @@ import '../../styles/buyer-tour.css';
       });
       clearRating.hidden = !rating;
     };
-    for (let n = 1; n <= 10; n++) {
+    for (let n = 1; n <= 4; n++) {
       const b = el('button', 'bt-rate-num', String(n)) as HTMLButtonElement;
       b.type = 'button';
       b.dataset.n = String(n);
-      b.setAttribute('aria-label', 'Rate ' + n + ' out of 10');
+      b.setAttribute('aria-label', 'Rate ' + n + ' out of 4');
       b.addEventListener('click', () => {
         const next = rating === String(n) ? '' : n; // click the active number again to clear
         save({ rating: next }, (d) => {
@@ -358,8 +358,8 @@ import '../../styles/buyer-tour.css';
     }
     if (ul.children.length) card.append(ul);
 
-    const comments = str(h['Comments']);
-    if (comments) card.append(el('p', 'bt-notes', comments));
+    // 'Comments' (internal notes) is agent-only and stripped server-side; never render it on Client View.
+    // The client's own comments live in 'Client Notes' inside the rating widget.
 
     card.append(ratingWidget(h, index));
 

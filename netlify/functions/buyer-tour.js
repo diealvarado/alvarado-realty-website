@@ -17,11 +17,12 @@ import crypto from 'node:crypto';
 const SLUG_RE = /^[a-z0-9-]{1,120}$/i;
 
 // Client View whitelist (defense in depth: anything else the feed returns is dropped).
-// Agent-only columns such as 'Zestimate' (AC), 'MLS AVM' (AD), lockbox codes, and listing agent info are
-// deliberately NOT listed here, so they are always stripped from Client View responses.
+// Agent-only columns such as 'Zestimate' (AC), 'MLS AVM' (AD), 'Comments' (internal origin/tracker notes),
+// lockbox codes, and listing agent info are deliberately NOT listed here, so they are always stripped
+// from Client View responses. 'Client Notes' (the client's own comments) stays in Client View.
 export const CLIENT_HOME_FIELDS = [
   '#', 'MLS #', 'Address', 'Bd', 'Ba', 'Sqft', 'CDOM',
-  'Original Price', 'Current Price', 'Comments', 'Rating', 'Go/No Go',
+  'Original Price', 'Current Price', 'Rating', 'Go/No Go',
   'Price When Toured', 'Status', 'Contract Status', 'OneHome Link',
   'Year Built', 'Lot Size', 'HOA / MUD', 'Last Updated', 'Client Notes',
 ];
@@ -175,7 +176,7 @@ async function handleRate(parsed, feedUrl, feedToken) {
     if (v === '' || v === null) out.rating = '';
     else {
       const n = typeof v === 'number' ? v : typeof v === 'string' && /^\d+$/.test(v.trim()) ? Number(v.trim()) : NaN;
-      if (!Number.isInteger(n) || n < 1 || n > 10) return json(400, { ok: false, error: 'bad_rating' });
+      if (!Number.isInteger(n) || n < 1 || n > 4) return json(400, { ok: false, error: 'bad_rating' });
       out.rating = n;
     }
   }
