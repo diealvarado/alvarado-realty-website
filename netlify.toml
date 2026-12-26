@@ -29,6 +29,21 @@
     Referrer-Policy = "no-referrer"
     Cache-Control = "no-store"
 
+# Buyer tour pages (private client/agent tour links): keep out of search, never leak the tour URL, never cache.
+[[headers]]
+  for = "/tours/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/api/buyer-tour"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"
+
 [[redirects]]
   from = "/invest"
   to = "/investors/"
@@ -40,3 +55,9 @@
   to = "/investors/"
   status = 301
   force = false
+
+[[redirects]]
+  from = "/api/buyer-tour"
+  to = "/.netlify/functions/buyer-tour"
+  status = 200
+  force = true

@@ -1,0 +1,201 @@
+// Buyer tour API (private client/agent tour pages at /tours/ and /tours/agent/).
+// Routed from /api/buyer-tour via netlify.toml.
+//
+// GET  /api/buyer-tour?t=<slug>            -> Client View (no auth). ALWAYS asks the feed for view=client.
+// POST /api/buyer-tour { slug, password }  -> Agent View. Password checked server-side against
+//                                            BUYER_TOUR_AGENT_PASSWORD (or X-Agent-Password / Authorization: Bearer).
+//                                            A password in the query string is never accepted.
+//
+// Env: BUYER_TOUR_FEED_URL, BUYER_TOUR_FEED_TOKEN, BUYER_TOUR_AGENT_PASSWORD.
+// Env values and the upstream feed URL are never included in any response.
+
+import crypto from 'node:crypto';
+
+const SLUG_RE = /^[a-z0-9-]{1,120}$/i;
+
+// Client View whitelist (defense in depth: anything else the feed returns is dropped).
+export const CLIENT_HOME_FIELDS = [
+  '#', 'MLS #', 'Address', 'Bd', 'Ba', 'Sqft', 'CDOM',
+  'Original Price', 'Current Price', 'Comments', 'Rating', 'Go/No Go',
+  'Price When Toured', 'Status', 'Contract Status', 'OneHome Link',
+  'Year Built', 'Lot Size', 'HOA / MUD', 'Last Updated',
+];
+const CLIENT_TOUR_FIELDS = ['slug', 'client_name', 'tour_date', 'area', 'home_count'];
+
+const BASE_HEADERS = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'Cache-Control': 'no-store',
+  'X-Robots-Tag': 'noindex, nofollow',
+  'Referrer-Policy': 'no-referrer',
+  'X-Content-Type-Options': 'nosniff',
+};
+
+function json(statusCode, body, extra = {}) {
+  return { statusCode, headers: { ...BASE_HEADERS, ...extra }, body: JSON.stringify(body) };
+}
+
+function header(event, name) {
+  const h = event.headers || {};
+  const lower = name.toLowerCase();
+  for (const k of Object.keys(h)) if (k.toLowerCase() === lower) return h[k];
+  return undefined;
+}
+
+/** True when a URL's hostname contains "zillow" (or the raw string points at zillow and won't parse). */
+export function isZillowUrl(value) {
+  const s = String(value ?? '').trim();
+  if (!s) return false;
+  try {
+    const u = new URL(s);
+    return u.hostname.toLowerCase().includes('zillow');
+  } catch {
+    return /zillow/i.test(s);
+  }
+}
+
+function stripZillow(home) {
+  if (home && typeof home === 'object' && 'OneHome Link' in home && isZillowUrl(home['OneHome Link'])) {
+    home['OneHome Link'] = '';
+  }
+  return home;
+}
+
+export function toClientPayload(data, slug) {
+  const tour = {};
+  const srcTour = data && typeof data.tour === 'object' && data.tour ? data.tour : {};
+  for (const k of CLIENT_TOUR_FIELDS) if (k in srcTour) tour[k] = srcTour[k];
+  const homes = Array.isArray(data?.homes) ? data.homes : [];
+  const safeHomes = homes.map((h) => {
+    const out = {};
+    if (h && typeof h === 'object') {
+      for (const k of CLIENT_HOME_FIELDS) if (k in h) out[k] = h[k];
+    }
+    return stripZillow(out);
+  });
+  return {
+    ok: true,
+    view: 'client',
+    slug: typeof data?.slug === 'string' ? data.slug : slug,
+    tour,
+    count: safeHomes.length,
+    homes: safeHomes,
+    generated_at: typeof data?.generated_at === 'string' ? data.generated_at : new Date().toISOString(),
+  };
+}
+
+export function toAgentPayload(data, slug) {
+  const out = { ...(data && typeof data === 'object' ? data : {}) };
+  out.ok = true;
+  out.view = 'agent';
+  if (typeof out.slug !== 'string') out.slug = slug;
+  out.homes = (Array.isArray(out.homes) ? out.homes : []).map((h) =>
+    stripZillow(h && typeof h === 'object' ? { ...h } : {}),
+  );
+  out.count = out.homes.length;
+  return out;
+}
+
+function digest(s) {
+  return crypto.createHash('sha256').update(String(s), 'utf8').digest();
+}
+
+/** Constant-time comparison over SHA-256 digests (equal length, so input length does not leak). */
+export function passwordMatches(given, expected) {
+  if (typeof given !== 'string' || typeof expected !== 'string' || !expected) return false;
+  return crypto.timingSafeEqual(digest(given), digest(expected));
+}
+
+async function fetchFeed(view, slug, feedUrl, feedToken) {
+  const u = new URL(feedUrl);
+  u.searchParams.set('t', slug);
+  u.searchParams.set('view', view);
+  u.searchParams.set('token', feedToken);
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 15000);
+  try {
+    // Apps Script answers with a redirect to script.googleusercontent.com; fetch follows it.
+    const res = await fetch(u.toString(), { method: 'GET', redirect: 'follow', signal: ctl.signal });
+    const text = await res.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      return { error: 'feed_error' };
+    }
+    if (!data || typeof data !== 'object') return { error: 'feed_error' };
+    if (data.ok === false) {
+      if (data.error === 'not_found') return { error: 'not_found' };
+      return { error: 'feed_error' };
+    }
+    if (data.ok !== true) return { error: 'feed_error' };
+    return { data };
+  } catch {
+    return { error: 'feed_error' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function feedFailure(kind) {
+  if (kind === 'not_found') return json(404, { ok: false, error: 'not_found' });
+  return json(502, { ok: false, error: 'feed_error' });
+}
+
+export const handler = async (event) => {
+  try {
+    const method = String(event.httpMethod || 'GET').toUpperCase();
+    if (method === 'OPTIONS') return json(204, {}, { Allow: 'GET, POST, OPTIONS' });
+    if (method !== 'GET' && method !== 'POST') {
+      return json(405, { ok: false, error: 'method_not_allowed' }, { Allow: 'GET, POST, OPTIONS' });
+    }
+
+    const feedUrl = process.env.BUYER_TOUR_FEED_URL;
+    const feedToken = process.env.BUYER_TOUR_FEED_TOKEN;
+
+    if (method === 'GET') {
+      const slug = String(event.queryStringParameters?.t ?? '').trim();
+      if (!SLUG_RE.test(slug)) return json(400, { ok: false, error: 'invalid_slug' });
+      if (!feedUrl || !feedToken) return json(503, { ok: false, error: 'not_configured' });
+      const r = await fetchFeed('client', slug, feedUrl, feedToken);
+      if (r.error) return feedFailure(r.error);
+      return json(200, toClientPayload(r.data, slug));
+    }
+
+    // POST: Agent View
+    let body = event.body || '';
+    if (event.isBase64Encoded) body = Buffer.from(body, 'base64').toString('utf8');
+    let parsed = {};
+    if (body) {
+      try {
+        parsed = JSON.parse(body);
+      } catch {
+        return json(400, { ok: false, error: 'invalid_body' });
+      }
+    }
+    if (!parsed || typeof parsed !== 'object') parsed = {};
+    const slug = String(parsed.slug ?? '').trim();
+    if (!SLUG_RE.test(slug)) return json(400, { ok: false, error: 'invalid_slug' });
+
+    const agentPassword = process.env.BUYER_TOUR_AGENT_PASSWORD;
+    if (!agentPassword) return json(503, { ok: false, error: 'not_configured' });
+
+    let given = typeof parsed.password === 'string' ? parsed.password : '';
+    if (!given) {
+      const x = header(event, 'x-agent-password');
+      if (typeof x === 'string') given = x;
+    }
+    if (!given) {
+      const auth = header(event, 'authorization');
+      const m = typeof auth === 'string' ? auth.match(/^Bearer\s+(.+)$/i) : null;
+      if (m) given = m[1];
+    }
+    if (!passwordMatches(given, agentPassword)) return json(401, { ok: false, error: 'unauthorized' });
+
+    if (!feedUrl || !feedToken) return json(503, { ok: false, error: 'not_configured' });
+    const r = await fetchFeed('agent', slug, feedUrl, feedToken);
+    if (r.error) return feedFailure(r.error);
+    return json(200, toAgentPayload(r.data, slug));
+  } catch {
+    return json(500, { ok: false, error: 'server_error' });
+  }
+};

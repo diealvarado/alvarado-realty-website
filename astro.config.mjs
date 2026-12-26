@@ -166,7 +166,8 @@ export default defineConfig({
       // /thank-you/ is a noindex form confirmation (#29); keep it out too.
       filter: (page) => {
         const p = new URL(page).pathname;
-        return !p.startsWith('/rental-tour') && !p.startsWith('/thank-you');
+        // /tours/ and /tours/agent/ are private buyer tour pages (noindex); keep them out too.
+        return !p.startsWith('/rental-tour') && !p.startsWith('/thank-you') && !p.startsWith('/tours');
       },
       serialize(item) {
         item.lastmod = lastmodFor(item.url);

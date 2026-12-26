@@ -1,0 +1,391 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { site } from '../../../data/site';
+import '../../../styles/buyer-tour.css';
+---
+<BaseLayout
+  title="Agent Tour View | Diego Alvarado"
+  description="Private agent view of a buyer home tour."
+  noindex
+  analytics={false}
+>
+  <section class="bt-hero">
+    <div class="bt-wrap">
+      <span class="bt-agent-flag">Agent view · private</span>
+      <h1 id="bt-title">Agent tour view</h1>
+      <p id="bt-sub">{site.name} · {site.brokerage}</p>
+      <div class="bt-meta" id="bt-meta" hidden></div>
+    </div>
+  </section>
+
+  <section class="bt-wrap" id="bt-root">
+    <div class="bt-state bt-login" id="bt-login">
+      <h2>Enter agent password</h2>
+      <p>This page shows lockbox codes, showing times, and listing agent details. It is for Diego only.</p>
+      <form id="bt-login-form" autocomplete="off">
+        <label for="bt-password">Password</label>
+        <input id="bt-password" name="password" type="password" autocomplete="current-password" required />
+        <button type="submit" class="bt-btn primary" id="bt-unlock">Unlock</button>
+        <p class="bt-err" id="bt-login-err" role="alert"></p>
+      </form>
+    </div>
+
+    <div id="bt-app" hidden>
+      <div class="bt-bar" id="bt-bar">
+        <button type="button" class="bt-btn primary" id="bt-print">Print / Save as PDF</button>
+        <button type="button" class="bt-btn" id="bt-copy">Copy Client Link</button>
+        <a class="bt-btn" id="bt-sheet" href="#" target="_blank" rel="noopener noreferrer" hidden>Google Sheet</a>
+        <a class="bt-btn" id="bt-drive" href="#" target="_blank" rel="noopener noreferrer" hidden>Drive Tour Folder</a>
+        <button type="button" class="bt-btn" id="bt-refresh">Refresh</button>
+        <button type="button" class="bt-btn" id="bt-lock">Lock</button>
+      </div>
+      <p class="bt-updated" id="bt-copy-status" role="status" aria-live="polite"></p>
+      <div class="bt-warn" id="bt-missing" hidden></div>
+      <div class="bt-state" id="bt-loading" role="status" aria-live="polite" hidden><p style="margin:0">Loading tour…</p></div>
+      <div class="bt-state" id="bt-error" hidden role="alert">
+        <h2 id="bt-error-title">Tour unavailable</h2>
+        <p id="bt-error-text" style="margin:0"></p>
+      </div>
+      <div class="bt-list" id="bt-list" hidden></div>
+    </div>
+
+    <noscript><div class="bt-state"><p style="margin:0">The agent view needs JavaScript.</p></div></noscript>
+  </section>
+</BaseLayout>
+
+<script>
+  type Home = Record<string, unknown>;
+  const STORE_KEY = 'bt-agent-pw';
+
+  const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  const str = (v: unknown) => (v == null ? '' : String(v).trim());
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function money(v: unknown): number | null {
+    const s = str(v).replace(/[^0-9.]/g, '');
+    if (!s) return null;
+    const n = Number(s);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  }
+  const fmtMoney = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+  const priceText = (v: unknown) => {
+    const n = money(v);
+    return n != null ? fmtMoney(n) : str(v);
+  };
+
+  function formatDate(v: unknown) {
+    const s = str(v);
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return s;
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  function safeHttps(v: unknown, blockZillow = false): string | null {
+    const s = str(v);
+    if (!s) return null;
+    try {
+      const u = new URL(s);
+      if (u.protocol !== 'https:') return null;
+      if (blockZillow && u.hostname.toLowerCase().includes('zillow')) return null;
+      return u.toString();
+    } catch {
+      return null;
+    }
+  }
+
+  function statusClass(s: string) {
+    const t = s.toLowerCase();
+    if (/sold|closed|expired|withdrawn|cancel|terminated|off market|declin|denied/.test(t)) return 'bad';
+    if (/pending|option|contract|contingent|under|request/.test(t)) return 'warn';
+    if (/coming/.test(t)) return 'info';
+    if (/active|available|new|confirm/.test(t)) return 'ok';
+    return '';
+  }
+  const badge = (text: string, cls = '') => el('span', ('bt-badge ' + cls).trim(), text);
+
+  const slug = () => (new URLSearchParams(location.search).get('t') || '').trim();
+
+  function getStored(): string {
+    try { return sessionStorage.getItem(STORE_KEY) || ''; } catch { return ''; }
+  }
+  function setStored(pw: string) {
+    try { sessionStorage.setItem(STORE_KEY, pw); } catch { /* ignore */ }
+  }
+  function clearStored() {
+    try { sessionStorage.removeItem(STORE_KEY); } catch { /* ignore */ }
+  }
+
+  function showLogin(msg = '') {
+    $('bt-app').hidden = true;
+    $('bt-login').hidden = false;
+    $('bt-login-err').textContent = msg;
+    ($('bt-password') as HTMLInputElement).value = '';
+    $('bt-password').focus();
+  }
+
+  function showAppError(title: string, text: string) {
+    $('bt-loading').hidden = true;
+    $('bt-list').hidden = true;
+    $('bt-error-title').textContent = title;
+    $('bt-error-text').textContent = text;
+    $('bt-error').hidden = false;
+  }
+
+  function renderHeader(tour: Record<string, unknown>, count: number) {
+    const name = str(tour.client_name);
+    $('bt-title').textContent = name ? `Tour: ${name}` : 'Agent tour view';
+    if (name) document.title = `Agent view: ${name} | Diego Alvarado`;
+    const meta = $('bt-meta');
+    meta.replaceChildren();
+    const add = (label: string, value: string) => {
+      if (!value) return;
+      const s = el('span');
+      s.append(label + ' ', el('strong', undefined, value));
+      meta.append(s);
+    };
+    add('Date:', formatDate(tour.tour_date));
+    add('Area:', str(tour.area));
+    add('Homes:', String(count));
+    add('Status:', str(tour.status));
+    meta.hidden = meta.children.length === 0;
+  }
+
+  function setLink(id: string, url: string | null) {
+    const a = $(id) as HTMLAnchorElement;
+    if (url) { a.href = url; a.hidden = false; } else { a.hidden = true; a.removeAttribute('href'); }
+  }
+
+  function contactLinks(text: string) {
+    const frag = document.createDocumentFragment();
+    const phones = text.match(/\+?\d[\d\s().-]{8,}\d/g) || [];
+    const emails = text.match(/[^\s<>(),;:]+@[^\s<>(),;:]+\.[a-z]{2,}/gi) || [];
+    for (const p of phones) {
+      const digits = p.replace(/[^\d+]/g, '');
+      if (digits.replace(/\D/g, '').length < 10) continue;
+      const a = el('a', undefined, 'Call ' + p.trim());
+      a.href = 'tel:' + digits;
+      frag.append(a);
+    }
+    for (const e of emails) {
+      const a = el('a', undefined, e);
+      a.href = 'mailto:' + e;
+      frag.append(a);
+    }
+    return frag;
+  }
+
+  function renderHome(h: Home, index: number) {
+    const card = el('article', 'bt-card');
+    const head = el('div', 'bt-card-head');
+    head.append(el('div', 'bt-stop', str(h['#']) || String(index + 1)));
+    const titleBox = el('div');
+    titleBox.append(el('h2', undefined, str(h['Address']) || 'Address to be confirmed'));
+    const mls = str(h['MLS #']);
+    if (mls) titleBox.append(el('p', 'bt-sub', 'MLS # ' + mls));
+
+    const badges = el('div', 'bt-badges');
+    const time = str(h['tour_time']) || str(h['Tour on']);
+    if (time) badges.append(badge('Stop ' + time, 'info'));
+    const conf = str(h['Confirmation Status']);
+    if (conf) badges.append(badge(conf, statusClass(conf)));
+    const contract = str(h['Contract Status']);
+    const status = str(h['Status']);
+    if (contract) badges.append(badge(contract, statusClass(contract)));
+    if (status && status.toLowerCase() !== contract.toLowerCase()) badges.append(badge(status, statusClass(status)));
+    const gng = str(h['Go/No Go']);
+    if (gng) badges.append(badge(gng, /^go\b/i.test(gng) && !/no/i.test(gng) ? 'go' : /no/i.test(gng) ? 'nogo' : ''));
+    const rating = str(h['Rating']);
+    if (rating) badges.append(badge('Rating: ' + rating));
+    if (badges.children.length) titleBox.append(badges);
+    head.append(titleBox);
+    card.append(head);
+
+    const cur = money(h['Current Price']);
+    const orig = money(h['Original Price']);
+    const priceRow = el('div', 'bt-price-row');
+    const mainPrice = str(h['Current Price']) || str(h['Original Price']);
+    if (mainPrice) priceRow.append(el('span', 'bt-price', priceText(mainPrice)));
+    if (cur != null && orig != null && cur !== orig) {
+      priceRow.append(el('span', 'bt-was', fmtMoney(orig)));
+      const diff = Math.abs(orig - cur);
+      const pct = orig ? Math.round((diff / orig) * 1000) / 10 : 0;
+      priceRow.append(el('span', 'bt-pill ' + (cur < orig ? 'down' : 'up'),
+        (cur < orig ? 'Price drop ' : 'Price increase ') + fmtMoney(diff) + (pct ? ` (${pct}%)` : '')));
+    }
+    const toured = str(h['Price When Toured']);
+    if (toured) priceRow.append(el('span', 'bt-toured', 'Price when toured: ' + priceText(toured)));
+    if (priceRow.children.length) card.append(priceRow);
+
+    const specs: [string, string][] = [
+      ['Beds', str(h['Bd'])], ['Baths', str(h['Ba'])], ['Sq ft', str(h['Sqft'])],
+      ['Year built', str(h['Year Built'])], ['Lot size', str(h['Lot Size'])],
+      ['Days on market', str(h['CDOM'])], ['HOA / MUD', str(h['HOA / MUD'])],
+    ];
+    const ul = el('ul', 'bt-specs');
+    for (const [k, v] of specs) {
+      if (!v) continue;
+      const li = el('li');
+      li.append(el('span', 'k', k), el('span', 'v', v));
+      ul.append(li);
+    }
+    if (ul.children.length) card.append(ul);
+
+    const comments = str(h['Comments']);
+    if (comments) card.append(el('p', 'bt-notes', comments));
+
+    const foot = el('div', 'bt-foot');
+    const link = safeHttps(h['OneHome Link'], true);
+    if (link) {
+      const a = el('a', 'bt-btn primary', 'View on OneHome');
+      a.href = link;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      foot.append(a);
+    } else {
+      foot.append(el('span'));
+    }
+    const updated = str(h['Last Updated']);
+    if (updated) foot.append(el('span', 'bt-updated', 'Updated ' + updated));
+    card.append(foot);
+
+    // Agent-only details
+    const box = el('div', 'bt-agent');
+    box.append(el('h3', undefined, 'Agent only'));
+    const dl = el('dl');
+    const row = (label: string, value: string, opts: { code?: boolean; contact?: boolean } = {}) => {
+      if (!value) return;
+      dl.append(el('dt', undefined, label));
+      const dd = el('dd');
+      if (opts.code) dd.append(el('span', 'bt-code', value));
+      else dd.append(document.createTextNode(value));
+      if (opts.contact) {
+        const links = contactLinks(value);
+        if (links.childNodes.length) { dd.append(document.createElement('br'), links); }
+      }
+      dl.append(dd);
+    };
+    row('Stop time', time);
+    row('Confirmation', conf);
+    row('Access / Lockbox', str(h['Access / Lockbox']), { code: true });
+    row('Listing agent', str(h['Listing Agent']), { contact: true });
+    row('Showing agent', str(h['Showing Agent']), { contact: true });
+    row('Next action', str(h['Next Action']));
+    row('Source', str(h['Source']));
+    row('Date requested', str(h['Date Requested']));
+    // Any other agent-only columns the sheet adds later (not already shown, not client fields).
+    const shown = new Set(['#', 'MLS #', 'Address', 'Bd', 'Ba', 'Sqft', 'CDOM', 'Original Price', 'Current Price', 'Comments',
+      'Rating', 'Go/No Go', 'Price When Toured', 'Status', 'Contract Status', 'OneHome Link', 'Year Built', 'Lot Size',
+      'HOA / MUD', 'Last Updated', 'tour_time', 'Tour on', 'Confirmation Status', 'Access / Lockbox', 'Listing Agent',
+      'Showing Agent', 'Next Action', 'Source', 'Date Requested']);
+    for (const k of Object.keys(h)) {
+      if (shown.has(k)) continue;
+      const v = h[k];
+      if (v == null || typeof v === 'object') continue;
+      row(k, str(v));
+    }
+    if (dl.children.length) { box.append(dl); card.append(box); }
+    return card;
+  }
+
+  async function load(pw: string) {
+    $('bt-login').hidden = true;
+    $('bt-app').hidden = false;
+    $('bt-error').hidden = true;
+    $('bt-list').hidden = true;
+    $('bt-loading').hidden = false;
+
+    const s = slug();
+    if (!s || !/^[a-z0-9-]+$/i.test(s)) {
+      showAppError('No tour selected', 'This link is missing a valid tour code. Open the agent link for the tour.');
+      return;
+    }
+    let res: Response;
+    let data: any;
+    try {
+      res = await fetch('/api/buyer-tour', {
+        method: 'POST',
+        cache: 'no-store',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: s, password: pw }),
+      });
+      data = await res.json().catch(() => ({}));
+    } catch {
+      showAppError('Couldn\'t load the tour', 'Please try Refresh in a moment.');
+      return;
+    }
+    if (res.status === 401) {
+      clearStored();
+      showLogin('That password didn\'t work. Please try again.');
+      return;
+    }
+    if (!res.ok || !data || data.ok !== true) {
+      const err = data && data.error;
+      if (res.status === 404 || err === 'not_found') showAppError('Tour not found', 'No tour matches this link.');
+      else if (err === 'not_configured') showAppError('Not configured yet', 'The tour feed or agent password is not set up on this deploy yet.');
+      else showAppError('Couldn\'t load the tour', 'The tour feed didn\'t respond correctly. Please try Refresh in a moment.');
+      return;
+    }
+
+    const homes: Home[] = Array.isArray(data.homes) ? data.homes : [];
+    renderHeader(data.tour || {}, homes.length);
+    setLink('bt-sheet', safeHttps(data.sheet_url));
+    setLink('bt-drive', safeHttps(data.drive_folder_url));
+
+    const missing = Array.isArray(data.missing_columns) ? data.missing_columns.map(str).filter(Boolean) : [];
+    const warn = $('bt-missing');
+    if (missing.length) {
+      warn.textContent = 'Heads up: these columns are missing from the sheet: ' + missing.join(', ') + '.';
+      warn.hidden = false;
+    } else {
+      warn.hidden = true;
+    }
+
+    const list = $('bt-list');
+    list.replaceChildren();
+    if (!homes.length) {
+      showAppError('No homes yet', 'No homes are on this tour yet.');
+      return;
+    }
+    homes.forEach((h, i) => list.append(renderHome(h, i)));
+    $('bt-loading').hidden = true;
+    list.hidden = false;
+  }
+
+  ($('bt-login-form') as HTMLFormElement).addEventListener('submit', (e) => {
+    e.preventDefault();
+    const pw = ($('bt-password') as HTMLInputElement).value;
+    if (!pw) { $('bt-login-err').textContent = 'Enter the password.'; return; }
+    setStored(pw);
+    load(pw);
+  });
+  $('bt-print').addEventListener('click', () => window.print());
+  $('bt-refresh').addEventListener('click', () => { const pw = getStored(); if (pw) load(pw); else showLogin(); });
+  $('bt-lock').addEventListener('click', () => {
+    clearStored();
+    $('bt-list').replaceChildren();
+    showLogin('Locked.');
+  });
+  $('bt-copy').addEventListener('click', async () => {
+    const s = slug();
+    const url = location.origin + '/tours/?t=' + encodeURIComponent(s);
+    const status = $('bt-copy-status');
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Client link copied: ' + url;
+    } catch {
+      status.textContent = 'Client link: ' + url;
+    }
+  });
+
+  const stored = getStored();
+  if (stored) load(stored);
+  else showLogin();
+</script>
