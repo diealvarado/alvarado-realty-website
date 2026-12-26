@@ -1,0 +1,430 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import '../../styles/buyer-tour.css';
+---
+<BaseLayout
+  title="Your Home Tour | Diego Alvarado"
+  description="Private home tour page prepared by Diego Alvarado, Monument Realty."
+  noindex
+  analytics={false}
+>
+  <section class="bt-hero">
+    <div class="bt-wrap">
+      <p class="eyebrow">Private home tour</p>
+      <h1 id="bt-title">Your home tour</h1>
+      <p id="bt-sub">Prepared by {site.name} · {site.brokerage}</p>
+      <div class="bt-meta" id="bt-meta" hidden></div>
+    </div>
+  </section>
+
+  <section class="bt-wrap" id="bt-root">
+    <div class="bt-bar" id="bt-bar" hidden>
+      <button type="button" class="bt-btn primary" id="bt-print">Print / Save as PDF</button>
+    </div>
+
+    <div class="bt-state" id="bt-loading" role="status" aria-live="polite"><p style="margin:0">Loading your tour…</p></div>
+    <div class="bt-state" id="bt-error" hidden role="alert">
+      <h2 id="bt-error-title">Tour unavailable</h2>
+      <p id="bt-error-text" style="margin:0"></p>
+    </div>
+    <noscript><div class="bt-state"><p style="margin:0">This tour page needs JavaScript. Call or text {site.name} at <a href={site.phoneHref}>{site.phone}</a> and I'll send your tour details.</p></div></noscript>
+
+    <div class="bt-list" id="bt-list" hidden></div>
+
+    <p class="bt-contact">
+      Questions about any of these homes? Call or text {site.name} at <a href={site.phoneHref}>{site.phone}</a> · <a href="/contact/">Start a conversation</a> · Hablo Español · <a href="/contacto/">Español</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  type Home = Record<string, unknown>;
+
+  const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  const str = (v: unknown) => (v == null ? '' : String(v).trim());
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function money(v: unknown): number | null {
+    const s = str(v).replace(/[^0-9.]/g, '');
+    if (!s) return null;
+    const n = Number(s);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  }
+  const fmtMoney = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+  function priceText(v: unknown) {
+    const n = money(v);
+    return n != null ? fmtMoney(n) : str(v);
+  }
+
+  function formatDate(v: unknown) {
+    const s = str(v);
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return s;
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  /** Only https URLs whose host is not Zillow are shown as a OneHome link. */
+  function safeOneHome(v: unknown): string | null {
+    const s = str(v);
+    if (!s) return null;
+    try {
+      const u = new URL(s);
+      if (u.protocol !== 'https:') return null;
+      if (u.hostname.toLowerCase().includes('zillow')) return null;
+      return u.toString();
+    } catch {
+      return null;
+    }
+  }
+
+  function statusClass(s: string) {
+    const t = s.toLowerCase();
+    if (/sold|closed|expired|withdrawn|cancel|terminated|off market/.test(t)) return 'bad';
+    if (/pending|option|contract|contingent|under/.test(t)) return 'warn';
+    if (/coming/.test(t)) return 'info';
+    if (/active|available|new/.test(t)) return 'ok';
+    return '';
+  }
+
+  function badge(text: string, cls = '') {
+    return el('span', ('bt-badge ' + cls).trim(), text);
+  }
+
+  function showError(title: string, text: string) {
+    $('bt-loading').hidden = true;
+    $('bt-list').hidden = true;
+    $('bt-bar').hidden = true;
+    $('bt-error-title').textContent = title;
+    $('bt-error-text').textContent = text;
+    $('bt-error').hidden = false;
+  }
+
+  function renderHeader(tour: Record<string, unknown>, count: number) {
+    const name = str(tour.client_name);
+    $('bt-title').textContent = name ? `Home tour for ${name}` : 'Your home tour';
+    if (name) document.title = `Home tour for ${name} | Diego Alvarado`;
+    const meta = $('bt-meta');
+    meta.replaceChildren();
+    const add = (label: string, value: string) => {
+      if (!value) return;
+      const s = el('span');
+      s.append(label + ' ', el('strong', undefined, value));
+      meta.append(s);
+    };
+    add('Date:', formatDate(tour.tour_date));
+    add('Area:', str(tour.area));
+    add('Homes:', String(count));
+    meta.hidden = meta.children.length === 0;
+  }
+
+
+  // ---- Client rating widget (1-10, Go / Maybe / No Go, optional client notes) ----
+  const tourSlug = () => (new URLSearchParams(location.search).get('t') || '').trim();
+
+  function normGo(v: string) {
+    const t = v.toLowerCase().replace(/[\s_-]+/g, ' ').trim();
+    if (t === 'go') return 'Go';
+    if (t === 'no go' || t === 'nogo') return 'No Go';
+    if (t === 'maybe') return 'Maybe';
+    return '';
+  }
+
+  function ratingWidget(h: Home, index: number) {
+    const mls = str(h['MLS #']);
+    const address = str(h['Address']);
+    let rating = str(h['Rating']);
+    if (!/^([1-9]|10)$/.test(rating)) rating = '';
+    let go = normGo(str(h['Go/No Go']));
+    let notes = str(h['Client Notes']);
+
+    const box = el('div', 'bt-rate');
+    const printLine = el('p', 'bt-rate-print');
+    const status = el('p', 'bt-rate-status');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+
+    const refreshPrint = () => {
+      const parts: string[] = [];
+      parts.push('Your rating: ' + (rating ? rating + ' / 10' : 'not rated'));
+      if (go) parts.push(go);
+      printLine.textContent = parts.join(' · ');
+      printNotes.textContent = notes ? 'Your notes: ' + notes : '';
+      printNotes.hidden = !notes;
+    };
+    const printNotes = el('p', 'bt-rate-print-notes');
+
+    const setStatus = (text: string, kind = '') => {
+      status.textContent = text;
+      status.className = ('bt-rate-status ' + kind).trim();
+    };
+
+    let busy = false;
+    const controls: HTMLButtonElement[] = [];
+    const setBusy = (b: boolean) => {
+      busy = b;
+      controls.forEach((c) => (c.disabled = b));
+      saveNotes.disabled = b;
+    };
+
+    async function save(payload: Record<string, unknown>, onOk: (d: any) => void) {
+      if (busy) return;
+      if (!mls && !address) { setStatus('This home can\'t be rated yet.', 'err'); return; }
+      setBusy(true);
+      setStatus('Saving…');
+      try {
+        const res = await fetch('/api/buyer-tour', {
+          method: 'POST',
+          cache: 'no-store',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'rate', slug: tourSlug(), mls, address, ...payload }),
+        });
+        const d: any = await res.json().catch(() => ({}));
+        if (res.ok && d && d.ok === true) {
+          onOk(d);
+          refreshPrint();
+          setStatus('Saved' + (typeof d.updated_at === 'string' && d.updated_at ? ' · ' + d.updated_at : ''), 'ok');
+        } else if (d && d.error === 'home_not_found') {
+          setStatus('We couldn\'t match this home. Please text Diego at (214) 833-8911.', 'err');
+        } else {
+          setStatus('Couldn\'t save. Please try again in a moment.', 'err');
+        }
+      } catch {
+        setStatus('Couldn\'t save. Check your connection and try again.', 'err');
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    // Rating 1-10
+    const rLabel = el('p', 'bt-rate-label', 'Rate this home (1–10)');
+    rLabel.id = 'bt-rate-label-' + index;
+    const bar = el('div', 'bt-rate-bar');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-labelledby', rLabel.id);
+    const numBtns: HTMLButtonElement[] = [];
+    const clearRating = el('button', 'bt-rate-clear', 'Clear') as HTMLButtonElement;
+    const paintRating = () => {
+      numBtns.forEach((b) => {
+        const on = b.dataset.n === rating;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      clearRating.hidden = !rating;
+    };
+    for (let n = 1; n <= 10; n++) {
+      const b = el('button', 'bt-rate-num', String(n)) as HTMLButtonElement;
+      b.type = 'button';
+      b.dataset.n = String(n);
+      b.setAttribute('aria-label', 'Rate ' + n + ' out of 10');
+      b.addEventListener('click', () => {
+        const next = rating === String(n) ? '' : n; // click the active number again to clear
+        save({ rating: next }, (d) => {
+          rating = d.rating === '' || d.rating == null ? (next === '' ? '' : String(next)) : String(d.rating);
+          if (next === '') rating = '';
+          paintRating();
+        });
+      });
+      numBtns.push(b);
+      controls.push(b);
+      bar.append(b);
+    }
+    clearRating.type = 'button';
+    clearRating.addEventListener('click', () => {
+      save({ rating: '' }, () => { rating = ''; paintRating(); });
+    });
+    controls.push(clearRating);
+    bar.append(clearRating);
+
+    // Go / Maybe / No Go
+    const gLabel = el('p', 'bt-rate-label', 'Would you go back?');
+    const gBar = el('div', 'bt-rate-go');
+    gBar.setAttribute('role', 'group');
+    gBar.setAttribute('aria-label', 'Go, Maybe, or No Go');
+    const goBtns: HTMLButtonElement[] = [];
+    const paintGo = () => {
+      goBtns.forEach((b) => {
+        const on = b.dataset.v === go;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    };
+    for (const v of ['Go', 'Maybe', 'No Go']) {
+      const b = el('button', 'bt-go-pill bt-go-' + v.toLowerCase().replace(/\s+/g, ''), v) as HTMLButtonElement;
+      b.type = 'button';
+      b.dataset.v = v;
+      b.addEventListener('click', () => {
+        const next = go === v ? '' : v; // click the active pill again to clear
+        save({ go_no_go: next }, (d) => {
+          go = typeof d.go_no_go === 'string' ? normGo(d.go_no_go) : next;
+          paintGo();
+        });
+      });
+      goBtns.push(b);
+      controls.push(b);
+      gBar.append(b);
+    }
+
+    // Optional client notes
+    const nLabel = el('label', 'bt-rate-label', 'Your notes (optional)') as HTMLLabelElement;
+    nLabel.htmlFor = 'bt-notes-' + index;
+    const ta = el('textarea', 'bt-notes-input') as HTMLTextAreaElement;
+    ta.id = nLabel.htmlFor;
+    ta.maxLength = 1000;
+    ta.rows = 3;
+    ta.placeholder = 'Anything you liked, didn\'t like, or want to ask about this home';
+    ta.value = notes;
+    const saveNotes = el('button', 'bt-btn bt-notes-save', 'Save notes') as HTMLButtonElement;
+    saveNotes.type = 'button';
+    saveNotes.addEventListener('click', () => {
+      const next = ta.value.replace(/\r\n?/g, '\n').trim();
+      save({ client_notes: next }, (d) => {
+        notes = typeof d.client_notes === 'string' ? d.client_notes : next;
+        ta.value = notes;
+      });
+    });
+
+    const interactive = el('div', 'bt-rate-controls');
+    const notesRow = el('div', 'bt-notes-row');
+    notesRow.append(ta, saveNotes);
+    interactive.append(rLabel, bar, gLabel, gBar, nLabel, notesRow);
+    box.append(interactive, printLine, printNotes, status);
+    paintRating();
+    paintGo();
+    refreshPrint();
+    return box;
+  }
+
+  function renderHome(h: Home, index: number) {
+    const card = el('article', 'bt-card');
+    const head = el('div', 'bt-card-head');
+    const stop = str(h['#']) || String(index + 1);
+    head.append(el('div', 'bt-stop', stop));
+    const titleBox = el('div');
+    titleBox.append(el('h2', undefined, str(h['Address']) || 'Address to be confirmed'));
+    const mls = str(h['MLS #']);
+    if (mls) titleBox.append(el('p', 'bt-sub', 'MLS # ' + mls));
+
+    const badges = el('div', 'bt-badges');
+    const contract = str(h['Contract Status']);
+    const status = str(h['Status']);
+    if (contract) badges.append(badge(contract, statusClass(contract)));
+    if (status && status.toLowerCase() !== contract.toLowerCase()) badges.append(badge(status, statusClass(status)));
+    if (badges.children.length) titleBox.append(badges);
+    head.append(titleBox);
+    card.append(head);
+
+    const cur = money(h['Current Price']);
+    const orig = money(h['Original Price']);
+    const priceRow = el('div', 'bt-price-row');
+    const mainPrice = str(h['Current Price']) || str(h['Original Price']);
+    if (mainPrice) priceRow.append(el('span', 'bt-price', priceText(mainPrice)));
+    if (cur != null && orig != null && cur !== orig) {
+      priceRow.append(el('span', 'bt-was', fmtMoney(orig)));
+      const diff = Math.abs(orig - cur);
+      const pct = orig ? Math.round((diff / orig) * 1000) / 10 : 0;
+      priceRow.append(
+        el('span', 'bt-pill ' + (cur < orig ? 'down' : 'up'),
+          (cur < orig ? 'Price drop ' : 'Price increase ') + fmtMoney(diff) + (pct ? ` (${pct}%)` : '')),
+      );
+    }
+    const toured = str(h['Price When Toured']);
+    if (toured) priceRow.append(el('span', 'bt-toured', 'Price when toured: ' + priceText(toured)));
+    if (priceRow.children.length) card.append(priceRow);
+
+    const specs: [string, string][] = [
+      ['Beds', str(h['Bd'])],
+      ['Baths', str(h['Ba'])],
+      ['Sq ft', str(h['Sqft'])],
+      ['Year built', str(h['Year Built'])],
+      ['Lot size', str(h['Lot Size'])],
+      ['Days on market', str(h['CDOM'])],
+      ['HOA / MUD', str(h['HOA / MUD'])],
+    ];
+    const ul = el('ul', 'bt-specs');
+    for (const [k, v] of specs) {
+      if (!v) continue;
+      const li = el('li');
+      li.append(el('span', 'k', k), el('span', 'v', v));
+      ul.append(li);
+    }
+    if (ul.children.length) card.append(ul);
+
+    const comments = str(h['Comments']);
+    if (comments) card.append(el('p', 'bt-notes', comments));
+
+    card.append(ratingWidget(h, index));
+
+    const foot = el('div', 'bt-foot');
+    const link = safeOneHome(h['OneHome Link']);
+    if (link) {
+      const a = el('a', 'bt-btn primary', 'View on OneHome');
+      a.href = link;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      foot.append(a);
+    } else {
+      foot.append(el('span'));
+    }
+    const updated = str(h['Last Updated']);
+    if (updated) foot.append(el('span', 'bt-updated', 'Updated ' + updated));
+    if (foot.children.length) card.append(foot);
+    return card;
+  }
+
+  async function load() {
+    const slug = (new URLSearchParams(location.search).get('t') || '').trim();
+    if (!slug) {
+      showError('No tour selected', 'This link is missing its tour code. Please use the tour link Diego sent you, or call or text (214) 833-8911.');
+      return;
+    }
+    if (!/^[a-z0-9-]+$/i.test(slug)) {
+      showError('Tour not found', 'This tour link doesn\'t look right. Please use the tour link Diego sent you, or call or text (214) 833-8911.');
+      return;
+    }
+    let res: Response;
+    let data: any;
+    try {
+      res = await fetch('/api/buyer-tour?t=' + encodeURIComponent(slug), { cache: 'no-store', credentials: 'same-origin' });
+      data = await res.json().catch(() => ({}));
+    } catch {
+      showError('Couldn\'t load your tour', 'Please refresh the page in a moment, or call or text (214) 833-8911.');
+      return;
+    }
+    if (!res.ok || !data || data.ok !== true) {
+      const err = data && data.error;
+      if (res.status === 404 || err === 'not_found') {
+        showError('Tour not found', 'We couldn\'t find this tour. Please check the link Diego sent you, or call or text (214) 833-8911.');
+      } else if (res.status === 400) {
+        showError('Tour not found', 'This tour link doesn\'t look right. Please use the tour link Diego sent you, or call or text (214) 833-8911.');
+      } else {
+        showError('Tour not available yet', 'This tour page isn\'t ready right now. Please try again shortly, or call or text (214) 833-8911.');
+      }
+      return;
+    }
+    const homes: Home[] = Array.isArray(data.homes) ? data.homes : [];
+    renderHeader(data.tour || {}, homes.length);
+    const list = $('bt-list');
+    list.replaceChildren();
+    if (!homes.length) {
+      showError('No homes listed yet', 'No homes are on this tour yet. Check back soon, or call or text (214) 833-8911.');
+      return;
+    }
+    homes.forEach((h, i) => list.append(renderHome(h, i)));
+    $('bt-loading').hidden = true;
+    $('bt-error').hidden = true;
+    list.hidden = false;
+    $('bt-bar').hidden = false;
+  }
+
+  $('bt-print').addEventListener('click', () => window.print());
+  load();
+</script>
