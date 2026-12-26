@@ -20,11 +20,14 @@ const SLUG_RE = /^[a-z0-9-]{1,120}$/i;
 // Agent-only columns such as 'Zestimate' (AC), 'MLS AVM' (AD), 'Comments' (internal origin/tracker notes),
 // lockbox codes, and listing agent info are deliberately NOT listed here, so they are always stripped
 // from Client View responses. 'Client Notes' (the client's own comments) stays in Client View.
+// v5: 'Tour on' / 'tour_time' (stop times) and 'Disclosures / Highlights' (client-safe Seller's Disclosure
+// notes and property highlights) are shown in Client View too.
 export const CLIENT_HOME_FIELDS = [
   '#', 'MLS #', 'Address', 'Bd', 'Ba', 'Sqft', 'CDOM',
   'Original Price', 'Current Price', 'Rating', 'Go/No Go',
   'Price When Toured', 'Status', 'Contract Status', 'OneHome Link',
   'Year Built', 'Lot Size', 'HOA / MUD', 'Last Updated', 'Client Notes',
+  'Tour on', 'tour_time', 'Disclosures / Highlights',
 ];
 const CLIENT_TOUR_FIELDS = ['slug', 'client_name', 'tour_date', 'area', 'home_count'];
 
@@ -236,6 +239,87 @@ async function handleRate(parsed, feedUrl, feedToken) {
   return json(200, ok);
 }
 
+const AGENT_NOTES_MAX = 2000;
+
+function givenAgentPassword(event, parsed) {
+  let given = typeof parsed.password === 'string' ? parsed.password : '';
+  if (!given) {
+    const x = header(event, 'x-agent-password');
+    if (typeof x === 'string') given = x;
+  }
+  if (!given) {
+    const auth = header(event, 'authorization');
+    const m = typeof auth === 'string' ? auth.match(/^Bearer\s+(.+)$/i) : null;
+    if (m) given = m[1];
+  }
+  return given;
+}
+
+/** Password-gated agent note write. Never returns Agent View data. */
+async function handleAgentNote(event, parsed, feedUrl, feedToken) {
+  const agentPassword = process.env.BUYER_TOUR_AGENT_PASSWORD;
+  if (!agentPassword) return json(503, { ok: false, error: 'not_configured' });
+  if (!passwordMatches(givenAgentPassword(event, parsed), agentPassword)) {
+    return json(401, { ok: false, error: 'unauthorized' });
+  }
+
+  const slug = String(parsed.slug ?? '').trim();
+  if (!SLUG_RE.test(slug)) return json(400, { ok: false, error: 'invalid_slug' });
+
+  const mls = typeof parsed.mls === 'number' ? String(parsed.mls) : String(parsed.mls ?? '').trim();
+  const address = String(parsed.address ?? '').trim().slice(0, 300);
+  if (!mls.trim() && !address) return json(400, { ok: false, error: 'missing_mls' });
+  if (mls.length > 40) return json(400, { ok: false, error: 'missing_mls' });
+
+  if (!Object.prototype.hasOwnProperty.call(parsed, 'agent_notes') || typeof parsed.agent_notes !== 'string') {
+    return json(400, { ok: false, error: 'bad_agent_notes' });
+  }
+  const notes = parsed.agent_notes.replace(/\r\n?/g, '\n').trim();
+  if (notes.length > AGENT_NOTES_MAX) return json(400, { ok: false, error: 'bad_agent_notes' });
+
+  if (!feedUrl || !feedToken) return json(503, { ok: false, error: 'not_configured' });
+
+  const out = { token: feedToken, slug, agent_notes: notes };
+  if (mls.trim()) out.mls = mls.trim();
+  if (address) out.address = address;
+
+  let data;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const res = await fetch(feedUrl, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(out),
+      signal: ctl.signal,
+    });
+    data = JSON.parse(await res.text());
+  } catch {
+    return json(502, { ok: false, error: 'feed_error' });
+  } finally {
+    clearTimeout(timer);
+  }
+  if (!data || typeof data !== 'object') return json(502, { ok: false, error: 'feed_error' });
+  if (data.ok !== true) {
+    const e = String(data.error || '');
+    if (e === 'not_found') return json(404, { ok: false, error: 'not_found' });
+    if (e === 'home_not_found') return json(404, { ok: false, error: 'home_not_found' });
+    if (['missing_or_bad_slug', 'missing_mls', 'nothing_to_update', 'bad_agent_notes'].includes(e)) {
+      return json(400, { ok: false, error: e });
+    }
+    return json(502, { ok: false, error: 'feed_error' });
+  }
+  const ok = {
+    ok: true,
+    slug: typeof data.slug === 'string' ? data.slug : slug,
+    mls: data.mls != null ? String(data.mls) : mls.trim(),
+    agent_notes: typeof data.agent_notes === 'string' ? data.agent_notes : notes,
+  };
+  if (typeof data.updated_at === 'string') ok.updated_at = data.updated_at;
+  return json(200, ok);
+}
+
 export const handler = async (event) => {
   try {
     const method = String(event.httpMethod || 'GET').toUpperCase();
@@ -269,6 +353,7 @@ export const handler = async (event) => {
     }
     if (!parsed || typeof parsed !== 'object') parsed = {};
     if (parsed.action === 'rate') return handleRate(parsed, feedUrl, feedToken);
+    if (parsed.action === 'agent_note') return handleAgentNote(event, parsed, feedUrl, feedToken);
 
     const slug = String(parsed.slug ?? '').trim();
     if (!SLUG_RE.test(slug)) return json(400, { ok: false, error: 'invalid_slug' });
