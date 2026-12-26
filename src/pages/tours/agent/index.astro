@@ -293,11 +293,12 @@ import '../../../styles/buyer-tour.css';
     // Agent-only valuations (sheet columns AC / AD). Never shown on Client View.
     row('Zestimate', valuation(h['Zestimate']));
     row('MLS AVM', valuation(h['MLS AVM']));
+    row('Client notes', str(h['Client Notes']));
     // Any other agent-only columns the sheet adds later (not already shown, not client fields).
     const shown = new Set(['#', 'MLS #', 'Address', 'Bd', 'Ba', 'Sqft', 'CDOM', 'Original Price', 'Current Price', 'Comments',
       'Rating', 'Go/No Go', 'Price When Toured', 'Status', 'Contract Status', 'OneHome Link', 'Year Built', 'Lot Size',
       'HOA / MUD', 'Last Updated', 'tour_time', 'Tour on', 'Confirmation Status', 'Access / Lockbox', 'Listing Agent',
-      'Showing Agent', 'Next Action', 'Source', 'Date Requested', 'Zestimate', 'MLS AVM']);
+      'Showing Agent', 'Next Action', 'Source', 'Date Requested', 'Zestimate', 'MLS AVM', 'Client Notes']);
     for (const k of Object.keys(h)) {
       if (shown.has(k)) continue;
       const v = h[k];

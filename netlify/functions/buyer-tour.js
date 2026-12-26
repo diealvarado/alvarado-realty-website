@@ -6,6 +6,9 @@
 //                                            BUYER_TOUR_AGENT_PASSWORD (or X-Agent-Password / Authorization: Bearer).
 //                                            A password in the query string is never accepted.
 //
+// POST /api/buyer-tour { action: "rate", slug, mls|address, rating?, go_no_go?, client_notes? }
+//                                          -> Client rating write. No agent password. Never returns Agent View data.
+//
 // Env: BUYER_TOUR_FEED_URL, BUYER_TOUR_FEED_TOKEN, BUYER_TOUR_AGENT_PASSWORD.
 // Env values and the upstream feed URL are never included in any response.
 
@@ -20,7 +23,7 @@ export const CLIENT_HOME_FIELDS = [
   '#', 'MLS #', 'Address', 'Bd', 'Ba', 'Sqft', 'CDOM',
   'Original Price', 'Current Price', 'Comments', 'Rating', 'Go/No Go',
   'Price When Toured', 'Status', 'Contract Status', 'OneHome Link',
-  'Year Built', 'Lot Size', 'HOA / MUD', 'Last Updated',
+  'Year Built', 'Lot Size', 'HOA / MUD', 'Last Updated', 'Client Notes',
 ];
 const CLIENT_TOUR_FIELDS = ['slug', 'client_name', 'tour_date', 'area', 'home_count'];
 
@@ -143,6 +146,95 @@ function feedFailure(kind) {
   return json(502, { ok: false, error: 'feed_error' });
 }
 
+
+const GO_VALUES = ['Go', 'No Go', 'Maybe'];
+const NOTES_MAX = 1000;
+
+/** Client rating write. Validates input, forwards to the feed with the token attached server-side. */
+async function handleRate(parsed, feedUrl, feedToken) {
+  const slug = String(parsed.slug ?? '').trim();
+  if (!SLUG_RE.test(slug)) return json(400, { ok: false, error: 'invalid_slug' });
+
+  const mls = typeof parsed.mls === 'number' ? String(parsed.mls) : String(parsed.mls ?? '').trim();
+  const address = String(parsed.address ?? '').trim().slice(0, 300);
+  if (!mls.trim() && !address) return json(400, { ok: false, error: 'missing_mls' });
+  if (mls.length > 40) return json(400, { ok: false, error: 'missing_mls' });
+
+  const has = (k) => Object.prototype.hasOwnProperty.call(parsed, k) && parsed[k] !== undefined;
+  const hasRating = has('rating');
+  const hasGo = has('go_no_go');
+  const hasNotes = has('client_notes');
+  if (!hasRating && !hasGo && !hasNotes) return json(400, { ok: false, error: 'nothing_to_update' });
+
+  const out = { token: feedToken, slug };
+  if (mls.trim()) out.mls = mls.trim();
+  else out.address = address;
+
+  if (hasRating) {
+    const v = parsed.rating;
+    if (v === '' || v === null) out.rating = '';
+    else {
+      const n = typeof v === 'number' ? v : typeof v === 'string' && /^\d+$/.test(v.trim()) ? Number(v.trim()) : NaN;
+      if (!Number.isInteger(n) || n < 1 || n > 10) return json(400, { ok: false, error: 'bad_rating' });
+      out.rating = n;
+    }
+  }
+  if (hasGo) {
+    const v = parsed.go_no_go;
+    if (v === '' || v === null) out.go_no_go = '';
+    else if (typeof v === 'string' && GO_VALUES.includes(v.trim())) out.go_no_go = v.trim();
+    else return json(400, { ok: false, error: 'bad_go_no_go' });
+  }
+  if (hasNotes) {
+    const v = parsed.client_notes;
+    if (v === null) out.client_notes = '';
+    else if (typeof v !== 'string') return json(400, { ok: false, error: 'bad_client_notes' });
+    else {
+      const t = v.replace(/\r\n?/g, '\n').trim();
+      if (t.length > NOTES_MAX) return json(400, { ok: false, error: 'bad_client_notes' });
+      out.client_notes = t;
+    }
+  }
+
+  if (!feedUrl || !feedToken) return json(503, { ok: false, error: 'not_configured' });
+
+  let data;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const res = await fetch(feedUrl, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(out),
+      signal: ctl.signal,
+    });
+    data = JSON.parse(await res.text());
+  } catch {
+    return json(502, { ok: false, error: 'feed_error' });
+  } finally {
+    clearTimeout(timer);
+  }
+  if (!data || typeof data !== 'object') return json(502, { ok: false, error: 'feed_error' });
+  if (data.ok !== true) {
+    const e = String(data.error || '');
+    if (e === 'not_found') return json(404, { ok: false, error: 'not_found' });
+    if (e === 'home_not_found') return json(404, { ok: false, error: 'home_not_found' });
+    if (['missing_or_bad_slug', 'missing_mls', 'nothing_to_update', 'bad_rating', 'bad_go_no_go'].includes(e)) {
+      return json(400, { ok: false, error: e });
+    }
+    // unauthorized (our token), missing_columns, sheet_not_configured, server_error: generic.
+    return json(502, { ok: false, error: 'feed_error' });
+  }
+  const ok = { ok: true, slug: typeof data.slug === 'string' ? data.slug : slug };
+  ok.mls = data.mls != null ? String(data.mls) : mls.trim();
+  if (hasRating) ok.rating = data.rating === undefined ? out.rating : data.rating;
+  if (hasGo) ok.go_no_go = data.go_no_go === undefined ? out.go_no_go : data.go_no_go;
+  if (hasNotes) ok.client_notes = typeof data.client_notes === 'string' ? data.client_notes : out.client_notes;
+  if (typeof data.updated_at === 'string') ok.updated_at = data.updated_at;
+  return json(200, ok);
+}
+
 export const handler = async (event) => {
   try {
     const method = String(event.httpMethod || 'GET').toUpperCase();
@@ -175,6 +267,8 @@ export const handler = async (event) => {
       }
     }
     if (!parsed || typeof parsed !== 'object') parsed = {};
+    if (parsed.action === 'rate') return handleRate(parsed, feedUrl, feedToken);
+
     const slug = String(parsed.slug ?? '').trim();
     if (!SLUG_RE.test(slug)) return json(400, { ok: false, error: 'invalid_slug' });
 

@@ -73,3 +73,68 @@
   a[href]::after{content:""}
   .bt-badge,.bt-pill,.bt-stop{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* Client rating widget */
+.bt-rate{margin-top:1.1rem;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+.bt-rate-label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .45rem}
+.bt-rate-label:not(:first-child){margin-top:.9rem}
+.bt-rate-bar,.bt-rate-go{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.bt-rate-num{width:2.5rem;height:2.5rem;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--navy);font:inherit;font-weight:700;cursor:pointer}
+.bt-rate-num:hover,.bt-go-pill:hover{border-color:var(--navy)}
+.bt-rate-num.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
+.bt-rate-clear{border:0;background:none;color:var(--muted);font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer;padding:.3rem .4rem}
+.bt-rate-clear[hidden]{display:none}
+.bt-go-pill{border:1px solid var(--border);background:#fff;color:var(--navy);font:inherit;font-weight:600;font-size:.9rem;padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;min-height:2.5rem}
+.bt-go-pill.is-on.bt-go-go{background:var(--accent);border-color:var(--accent);color:#fff}
+.bt-go-pill.is-on.bt-go-maybe{background:#fff4e0;border-color:#d9a441;color:#7a4f00}
+.bt-go-pill.is-on.bt-go-nogo{background:#6b7c8f;border-color:#6b7c8f;color:#fff}
+.bt-rate button:disabled,.bt-notes-save:disabled{opacity:.6;cursor:progress}
+.bt-notes-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-start}
+.bt-notes-input{flex:1 1 260px;box-sizing:border-box;font:inherit;padding:.6rem .8rem;border:1px solid var(--border);border-radius:10px;background:#fff;resize:vertical;min-height:4.2rem}
+.bt-notes-save{flex:0 0 auto}
+.bt-rate-status{margin:.6rem 0 0;font-size:.82rem;color:var(--muted);min-height:1.2em}
+.bt-rate-status.ok{color:var(--accent-hover)}
+.bt-rate-status.err{color:#a12a1f}
+.bt-rate-print,.bt-rate-print-notes{display:none}
+@media (max-width:420px){.bt-rate-num{width:2.25rem;height:2.25rem}}
+@media print{
+  .bt-rate-controls,.bt-rate-status{display:none !important}
+  .bt-rate{background:#fff;border-color:#bbb;padding:.5rem .8rem}
+  .bt-rate-print,.bt-rate-print-notes{display:block;margin:.2rem 0;color:#000;white-space:pre-line}
+  .bt-rate-print-notes[hidden]{display:none}
+}
+
+/* Mobile-first / phone-friendly (Diego: clients and Diego mostly open tours on phones) */
+html,body{overflow-x:hidden}
+.bt-wrap,.bt-card,.bt-card-head,.bt-card-head>div,.bt-rate,.bt-agent,.bt-list{min-width:0}
+.bt-card h2,.bt-sub,.bt-notes,.bt-agent dd,.bt-code,.bt-updated,.bt-rate-print-notes,.bt-state p{overflow-wrap:anywhere}
+.bt-card h2{font-size:clamp(1.3rem,5.2vw,1.55rem)}
+.bt-btn,.bt-go-pill,.bt-rate-num,.bt-rate-clear,.bt-notes-save{min-height:44px}
+.bt-btn{justify-content:center}
+.bt-rate-num{min-width:44px;height:auto}
+.bt-rate-clear{padding:.3rem .7rem}
+.bt-login input,.bt-notes-input{font-size:16px}
+.bt-login button{min-height:44px}
+@media (max-width:640px){
+  .bt-wrap{width:min(100% - 1.25rem,1040px);padding:1.25rem 0 2.5rem}
+  .bt-hero{padding:1.6rem 0 1.4rem}
+  .bt-card{padding:1rem .9rem}
+  .bt-card-head{gap:.7rem}
+  .bt-stop{width:2.2rem;height:2.2rem;font-size:.95rem}
+  .bt-rate{padding:.85rem .75rem}
+  /* 1-10 rating: clean 5 x 2 grid of thumb-size buttons */
+  .bt-rate-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem}
+  .bt-rate-num{width:100%;min-height:48px;font-size:1.05rem}
+  .bt-rate-clear{grid-column:1 / -1;justify-self:start}
+  /* Go / Maybe / No Go: three equal, easy-to-tap pills */
+  .bt-rate-go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+  .bt-go-pill{width:100%;min-height:46px;padding:.5rem .4rem}
+  .bt-notes-row{flex-direction:column;align-items:stretch}
+  .bt-notes-input{flex:1 1 auto;width:100%}
+  .bt-notes-save{width:100%}
+  .bt-bar .bt-btn{flex:1 1 calc(50% - .6rem)}
+  .bt-specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bt-price{font-size:1.7rem}
+  .bt-foot .bt-btn{width:100%}
+  .bt-agent{padding:.85rem .8rem}
+}

@@ -125,6 +125,184 @@ import '../../styles/buyer-tour.css';
     meta.hidden = meta.children.length === 0;
   }
 
+
+  // ---- Client rating widget (1-10, Go / Maybe / No Go, optional client notes) ----
+  const tourSlug = () => (new URLSearchParams(location.search).get('t') || '').trim();
+
+  function normGo(v: string) {
+    const t = v.toLowerCase().replace(/[\s_-]+/g, ' ').trim();
+    if (t === 'go') return 'Go';
+    if (t === 'no go' || t === 'nogo') return 'No Go';
+    if (t === 'maybe') return 'Maybe';
+    return '';
+  }
+
+  function ratingWidget(h: Home, index: number) {
+    const mls = str(h['MLS #']);
+    const address = str(h['Address']);
+    let rating = str(h['Rating']);
+    if (!/^([1-9]|10)$/.test(rating)) rating = '';
+    let go = normGo(str(h['Go/No Go']));
+    let notes = str(h['Client Notes']);
+
+    const box = el('div', 'bt-rate');
+    const printLine = el('p', 'bt-rate-print');
+    const status = el('p', 'bt-rate-status');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+
+    const refreshPrint = () => {
+      const parts: string[] = [];
+      parts.push('Your rating: ' + (rating ? rating + ' / 10' : 'not rated'));
+      if (go) parts.push(go);
+      printLine.textContent = parts.join(' · ');
+      printNotes.textContent = notes ? 'Your notes: ' + notes : '';
+      printNotes.hidden = !notes;
+    };
+    const printNotes = el('p', 'bt-rate-print-notes');
+
+    const setStatus = (text: string, kind = '') => {
+      status.textContent = text;
+      status.className = ('bt-rate-status ' + kind).trim();
+    };
+
+    let busy = false;
+    const controls: HTMLButtonElement[] = [];
+    const setBusy = (b: boolean) => {
+      busy = b;
+      controls.forEach((c) => (c.disabled = b));
+      saveNotes.disabled = b;
+    };
+
+    async function save(payload: Record<string, unknown>, onOk: (d: any) => void) {
+      if (busy) return;
+      if (!mls && !address) { setStatus('This home can\'t be rated yet.', 'err'); return; }
+      setBusy(true);
+      setStatus('Saving…');
+      try {
+        const res = await fetch('/api/buyer-tour', {
+          method: 'POST',
+          cache: 'no-store',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'rate', slug: tourSlug(), mls, address, ...payload }),
+        });
+        const d: any = await res.json().catch(() => ({}));
+        if (res.ok && d && d.ok === true) {
+          onOk(d);
+          refreshPrint();
+          setStatus('Saved' + (typeof d.updated_at === 'string' && d.updated_at ? ' · ' + d.updated_at : ''), 'ok');
+        } else if (d && d.error === 'home_not_found') {
+          setStatus('We couldn\'t match this home. Please text Diego at (214) 833-8911.', 'err');
+        } else {
+          setStatus('Couldn\'t save. Please try again in a moment.', 'err');
+        }
+      } catch {
+        setStatus('Couldn\'t save. Check your connection and try again.', 'err');
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    // Rating 1-10
+    const rLabel = el('p', 'bt-rate-label', 'Rate this home (1–10)');
+    rLabel.id = 'bt-rate-label-' + index;
+    const bar = el('div', 'bt-rate-bar');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-labelledby', rLabel.id);
+    const numBtns: HTMLButtonElement[] = [];
+    const clearRating = el('button', 'bt-rate-clear', 'Clear') as HTMLButtonElement;
+    const paintRating = () => {
+      numBtns.forEach((b) => {
+        const on = b.dataset.n === rating;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      clearRating.hidden = !rating;
+    };
+    for (let n = 1; n <= 10; n++) {
+      const b = el('button', 'bt-rate-num', String(n)) as HTMLButtonElement;
+      b.type = 'button';
+      b.dataset.n = String(n);
+      b.setAttribute('aria-label', 'Rate ' + n + ' out of 10');
+      b.addEventListener('click', () => {
+        const next = rating === String(n) ? '' : n; // click the active number again to clear
+        save({ rating: next }, (d) => {
+          rating = d.rating === '' || d.rating == null ? (next === '' ? '' : String(next)) : String(d.rating);
+          if (next === '') rating = '';
+          paintRating();
+        });
+      });
+      numBtns.push(b);
+      controls.push(b);
+      bar.append(b);
+    }
+    clearRating.type = 'button';
+    clearRating.addEventListener('click', () => {
+      save({ rating: '' }, () => { rating = ''; paintRating(); });
+    });
+    controls.push(clearRating);
+    bar.append(clearRating);
+
+    // Go / Maybe / No Go
+    const gLabel = el('p', 'bt-rate-label', 'Would you go back?');
+    const gBar = el('div', 'bt-rate-go');
+    gBar.setAttribute('role', 'group');
+    gBar.setAttribute('aria-label', 'Go, Maybe, or No Go');
+    const goBtns: HTMLButtonElement[] = [];
+    const paintGo = () => {
+      goBtns.forEach((b) => {
+        const on = b.dataset.v === go;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    };
+    for (const v of ['Go', 'Maybe', 'No Go']) {
+      const b = el('button', 'bt-go-pill bt-go-' + v.toLowerCase().replace(/\s+/g, ''), v) as HTMLButtonElement;
+      b.type = 'button';
+      b.dataset.v = v;
+      b.addEventListener('click', () => {
+        const next = go === v ? '' : v; // click the active pill again to clear
+        save({ go_no_go: next }, (d) => {
+          go = typeof d.go_no_go === 'string' ? normGo(d.go_no_go) : next;
+          paintGo();
+        });
+      });
+      goBtns.push(b);
+      controls.push(b);
+      gBar.append(b);
+    }
+
+    // Optional client notes
+    const nLabel = el('label', 'bt-rate-label', 'Your notes (optional)') as HTMLLabelElement;
+    nLabel.htmlFor = 'bt-notes-' + index;
+    const ta = el('textarea', 'bt-notes-input') as HTMLTextAreaElement;
+    ta.id = nLabel.htmlFor;
+    ta.maxLength = 1000;
+    ta.rows = 3;
+    ta.placeholder = 'Anything you liked, didn\'t like, or want to ask about this home';
+    ta.value = notes;
+    const saveNotes = el('button', 'bt-btn bt-notes-save', 'Save notes') as HTMLButtonElement;
+    saveNotes.type = 'button';
+    saveNotes.addEventListener('click', () => {
+      const next = ta.value.replace(/\r\n?/g, '\n').trim();
+      save({ client_notes: next }, (d) => {
+        notes = typeof d.client_notes === 'string' ? d.client_notes : next;
+        ta.value = notes;
+      });
+    });
+
+    const interactive = el('div', 'bt-rate-controls');
+    const notesRow = el('div', 'bt-notes-row');
+    notesRow.append(ta, saveNotes);
+    interactive.append(rLabel, bar, gLabel, gBar, nLabel, notesRow);
+    box.append(interactive, printLine, printNotes, status);
+    paintRating();
+    paintGo();
+    refreshPrint();
+    return box;
+  }
+
   function renderHome(h: Home, index: number) {
     const card = el('article', 'bt-card');
     const head = el('div', 'bt-card-head');
@@ -140,10 +318,6 @@ import '../../styles/buyer-tour.css';
     const status = str(h['Status']);
     if (contract) badges.append(badge(contract, statusClass(contract)));
     if (status && status.toLowerCase() !== contract.toLowerCase()) badges.append(badge(status, statusClass(status)));
-    const gng = str(h['Go/No Go']);
-    if (gng) badges.append(badge(gng, /^go\b/i.test(gng) && !/no/i.test(gng) ? 'go' : /no/i.test(gng) ? 'nogo' : ''));
-    const rating = str(h['Rating']);
-    if (rating) badges.append(badge('Rating: ' + rating));
     if (badges.children.length) titleBox.append(badges);
     head.append(titleBox);
     card.append(head);
@@ -186,6 +360,8 @@ import '../../styles/buyer-tour.css';
 
     const comments = str(h['Comments']);
     if (comments) card.append(el('p', 'bt-notes', comments));
+
+    card.append(ratingWidget(h, index));
 
     const foot = el('div', 'bt-foot');
     const link = safeOneHome(h['OneHome Link']);
