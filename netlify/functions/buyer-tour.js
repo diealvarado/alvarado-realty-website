@@ -17,7 +17,8 @@ import crypto from 'node:crypto';
 const SLUG_RE = /^[a-z0-9-]{1,120}$/i;
 
 // Client View whitelist (defense in depth: anything else the feed returns is dropped).
-// Agent-only columns such as 'Zestimate' (AC), 'MLS AVM' (AD), 'Comments' (internal origin/tracker notes),
+// Agent-only columns such as 'Zestimate' (AC), 'MLS AVM' (AD), 'Agent Notes', 'Last Closing Date',
+// 'Last Loan Taken' (v7, seller loan position from Realist Tax), 'Comments' (internal origin/tracker notes),
 // lockbox codes, and listing agent info are deliberately NOT listed here, so they are always stripped
 // from Client View responses. 'Client Notes' (the client's own comments) stays in Client View.
 // v5: 'Tour on' / 'tour_time' (stop times) and 'Disclosures / Highlights' (client-safe Seller's Disclosure

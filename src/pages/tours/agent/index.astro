@@ -384,13 +384,17 @@ import '../../../styles/buyer-tour.css';
     row('Zestimate', valuation(h['Zestimate']));
     // MLS AVM may include a range, e.g. "$315,600 (range $295,000–$336,000)"; valuation() keeps such strings as-is.
     row('MLS AVM', valuation(h['MLS AVM']));
+    // v7 agent-only seller history (Realist Tax). Never shown on Client View.
+    // Last Closing Date is kept as text; Last Loan Taken is USD if plain numeric, kept as-is if formatted.
+    row('Last Closing Date', str(h['Last Closing Date']));
+    row('Last Loan Taken', valuation(h['Last Loan Taken']));
     row('Client notes', str(h['Client Notes']));
     // Any other agent-only columns the sheet adds later (not already shown, not client fields).
     const shown = new Set(['#', 'MLS #', 'Address', 'Bd', 'Ba', 'Sqft', 'CDOM', 'Original Price', 'Current Price', 'Comments',
       'Rating', 'Go/No Go', 'Price When Toured', 'Status', 'Contract Status', 'OneHome Link', 'Year Built', 'Lot Size',
       'HOA / MUD', 'Last Updated', 'tour_time', 'Tour on', 'Confirmation Status', 'Access / Lockbox', 'Listing Agent',
       'Showing Agent', 'Next Action', 'Source', 'Date Requested', 'Zestimate', 'MLS AVM', 'Client Notes',
-      'Disclosures / Highlights', 'Agent Notes']);
+      'Disclosures / Highlights', 'Agent Notes', 'Last Closing Date', 'Last Loan Taken']);
     for (const k of Object.keys(h)) {
       if (shown.has(k)) continue;
       const v = h[k];
