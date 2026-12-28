@@ -5,13 +5,24 @@ const phone = site.phone;
 ---
 {gaId && (
   <>
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
     <script is:inline define:vars={{ gaId, phone }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){ dataLayer.push(arguments); }
-      window.gtag = gtag;
-      gtag('js', new Date());
-      gtag('config', gaId, { anonymize_ip: true });
+      // refs #86: load GA4 only on the production hostnames. Preview, branch,
+      // deploy-permalink (*.netlify.app), and localhost never request gtag/js
+      // and never initialize window.gtag, so they send no hits.
+      // The tag is injected here instead of a static <script src>, so a
+      // non-production host does not download gtag at all.
+      // Form submit handling below still runs on every host.
+      var gaHost = window.location.hostname;
+      if (gaHost === 'alvaradorealtygroup.com' || gaHost === 'www.alvaradorealtygroup.com') {
+        var gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+        document.head.appendChild(gaScript);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', gaId, { anonymize_ip: true });
+      }
 
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a');
