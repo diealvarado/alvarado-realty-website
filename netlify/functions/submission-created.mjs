@@ -1,5 +1,10 @@
 // Netlify event function: runs when a verified Netlify Forms submission is created (production forms only).
 // Sends a confirmation auto-reply to leads from /contact/ (EN) and /contacto/ (ES) via Resend.
+// Also forwards lead forms to Follow Up Boss (see lib/fub-forms.mjs). The FUB step runs after the
+// auto-reply, in its own try/catch, and never changes whether or how the auto-reply is sent.
+// FUB posting is a dry run unless FUB_DRY_RUN=false.
+
+import { handleFubSubmission } from './lib/fub-forms.mjs';
 
 const FROM = 'Diego Alvarado <diego@alvaradorealtygroup.com>';
 const REPLY_TO = 'diego@alvaradorealtygroup.com';
@@ -73,7 +78,7 @@ export async function sendViaResend(to, email, apiKey) {
   return body;
 }
 
-export const handler = async (event) => {
+const autoReply = async (event) => {
   try {
     const payload = JSON.parse(event.body || '{}').payload || {};
     const p = plan(payload);
@@ -93,4 +98,15 @@ export const handler = async (event) => {
     console.error('auto-reply error:', err?.message || err);
     return { statusCode: 200, body: 'error logged' };
   }
+};
+
+export const handler = async (event) => {
+  const reply = await autoReply(event);
+  try {
+    const payload = JSON.parse(event.body || '{}').payload || {};
+    await handleFubSubmission(payload);
+  } catch (err) {
+    console.error('fub-forms: could not read submission:', err?.message || err);
+  }
+  return reply;
 };
