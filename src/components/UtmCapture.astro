@@ -1,8 +1,8 @@
 ---
 // Captures UTM parameters (first touch in this tab session), the page URL and the referrer
-// into hidden fields on the Netlify lead forms, so the submission-created function can pass
+// into the static hidden fields rendered by UtmFields on the Netlify lead forms, so the submission-created function can pass
 // them to Follow Up Boss. Adds no visible UI and does not change how forms submit or how
-// GA4 lead events fire. Without JavaScript the forms still submit, just without these fields.
+// GA4 lead events fire. Without JavaScript the forms still submit, with these fields empty.
 ---
 <script is:inline>
   (function () {
@@ -30,14 +30,8 @@
       return saved;
     }
     function setHidden(form, name, value) {
-      var input = form.querySelector('input[type="hidden"][name="' + name + '"]');
-      if (!input) {
-        input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = name;
-        form.appendChild(input);
-      }
-      input.value = value || '';
+      var inputs = form.querySelectorAll('input[type="hidden"][name="' + name + '"]');
+      for (var i = 0; i < inputs.length; i++) inputs[i].value = value || '';
     }
     function fill(form) {
       var name = form.getAttribute('name');
@@ -48,8 +42,7 @@
       }
       setHidden(form, 'page_url', window.location.href.split('#')[0].slice(0, 500));
       var ref = document.referrer || '';
-      if (ref && ref.indexOf(window.location.origin) !== 0) setHidden(form, 'page_referrer', ref.slice(0, 500));
-      else if (!form.querySelector('input[name="page_referrer"]') && ref) setHidden(form, 'page_referrer', ref.slice(0, 500));
+      if (ref) setHidden(form, 'page_referrer', ref.slice(0, 500));
     }
     function fillAll() {
       var forms = document.querySelectorAll('form[name]');

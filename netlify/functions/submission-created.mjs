@@ -106,7 +106,7 @@ export const handler = async (event) => {
     const payload = JSON.parse(event.body || '{}').payload || {};
     await handleFubSubmission(payload);
   } catch (err) {
-    console.error('fub-forms: could not read submission:', err?.message || err);
+    console.error('fub-forms: could not read submission (' + (err?.name || 'Error') + '); details omitted');
   }
   return reply;
 };

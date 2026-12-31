@@ -1,4 +1,5 @@
 ---
+import UtmFields from '../components/UtmFields.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 ---
@@ -19,6 +20,7 @@ import { site } from '../data/site';
       <div class="card">
         <form class="form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you/">
           <input type="hidden" name="form-name" value="contacto" />
+          <UtmFields />
           <input type="hidden" name="language" value="es" />
           <p hidden><label>No complete esto: <input name="bot-field" /></label></p>
           <label>Nombre<input required name="name" autocomplete="name" /></label>

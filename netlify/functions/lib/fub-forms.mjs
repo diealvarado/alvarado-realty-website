@@ -261,7 +261,9 @@ export async function postEvent(event, { apiKey, fetchImpl = fetch, delays = [10
       // Lead flow for this source is archived: FUB ignored the lead.
       return { ok: false, status, attempts: attempt, error: 'FUB 204: lead flow for this source is archived/ignored' };
     }
-    last = { ok: false, status, attempts: attempt, error: `FUB ${status}: ${bodyText.slice(0, 300)}` };
+    // FUB responses and network errors can echo submitted values, so keep only the status.
+    const failure = status === 0 ? 'FUB 0: network error or timeout' : 'FUB ' + status + ': request failed';
+    last = { ok: false, status, attempts: attempt, error: failure };
     const retryable = status === 0 || status === 429 || status >= 500;
     if (!retryable || attempt === 3) break;
     log.warn?.(`fub-forms: attempt ${attempt} failed (${status}), retrying`);
@@ -270,12 +272,73 @@ export async function postEvent(event, { apiKey, fetchImpl = fetch, delays = [10
   return last;
 }
 
+function maskName(v) {
+  const s = clean(v);
+  if (!s) return undefined;
+  return Array.from(s)[0] + '***';
+}
+
+function maskEmail(v) {
+  const s = clean(v);
+  if (!s) return undefined;
+  const m = s.match(/^([^@\s]+)@([^@\s.]+)(?:\.[^@\s]+)*\.([a-z]{2,})$/i);
+  if (!m) return '***';
+  return maskName(m[1]) + '@' + maskName(m[2]) + '.' + m[3];
+}
+
+function maskPhone(v) {
+  const digits = clean(v).replace(/\D/g, '');
+  if (!digits) return clean(v) ? '***' : undefined;
+  return digits.length > 2 ? '***' + digits.slice(-2) : '***';
+}
+
+// Attribution is allowed in logs, but mask any email or phone-like value accidentally placed in it.
+function safeAttribution(v) {
+  return clean(v)
+    .replace(/[^\s@]+@[^\s@]+/g, (m) => maskEmail(m))
+    .replace(/\+?\d[\d\s().-]{6,}\d/g, (m) => (m.replace(/\D/g, '').length >= 7 ? maskPhone(m) : m));
+}
+
+/** Log-only summary built from allowed fields. Never changes the event sent to FUB. */
+export function redactEvent(event, payload = {}) {
+  const p = event?.person || {};
+  const omit = '[omitted]';
+  const person = {};
+  for (const k of ['firstName', 'lastName']) if (p[k]) person[k] = maskName(p[k]);
+  if (p.emails) person.emails = p.emails.map((e) => maskEmail(e.value));
+  if (p.phones) person.phones = p.phones.map((e) => maskPhone(e.value));
+  if (p.addresses) person.addresses = omit;
+  person.tags = (p.tags || []).map(safeAttribution);
+  if (p.assignedUserId != null) person.assignedUserId = p.assignedUserId;
+
+  const summary = {
+    form: payload?.form_name ?? null,
+    type: event?.type,
+    source: event?.source,
+    system: event?.system,
+    payloadKeys: Object.keys(event || {}),
+    personKeys: Object.keys(p),
+    person,
+  };
+  const utm = collectUtm(payload?.data || {});
+  summary.utm = Object.fromEntries(Object.entries(utm).map(([k, v]) => [k, safeAttribution(v)]));
+  for (const k of ['message', 'description', 'property', 'propertySearch', 'pageUrl', 'pageReferrer']) {
+    if (event?.[k]) summary[k] = omit;
+  }
+  if (event?.propertySearch) summary.propertySearchKeys = Object.keys(event.propertySearch);
+  return summary;
+}
+
 /** Entry point used by submission-created. Never throws. */
 export async function handleFubSubmission(payload, { env = process.env, fetchImpl = fetch, log = console, delays } = {}) {
   try {
     const m = mapSubmission(payload);
     const id = clean(payload?.id, 80) || 'unknown';
     if (m.action === 'skip') {
+      if (m.reason.startsWith('ignored form:')) {
+        log.log('fub-forms: skipped (ignored form) submission=' + id);
+        return m;
+      }
       log.log(`fub-forms: skipped (${m.reason}) submission=${id}`);
       return m;
     }
@@ -285,7 +348,7 @@ export async function handleFubSubmission(payload, { env = process.env, fetchImp
     }
     const event = applyAssignment(m.event, env);
     if (isDryRun(env)) {
-      log.log(`fub-forms: DRY RUN (FUB_DRY_RUN is not "false"), would POST /v1/events submission=${id} payload=${JSON.stringify(event)}`);
+      log.log('fub-forms: DRY RUN (FUB_DRY_RUN is not "false"), would POST /v1/events submission=' + id + ' payload=' + JSON.stringify(redactEvent(event, payload)));
       return { ...m, dryRun: true };
     }
     const r = await postEvent(event, { apiKey: env.FUB_API_KEY, fetchImpl, log, delays });
@@ -293,11 +356,11 @@ export async function handleFubSubmission(payload, { env = process.env, fetchImp
       log.log(`fub-forms: posted ${m.formName} submission=${id} status=${r.status} attempts=${r.attempts} personId=${r.personId} assignedUserId=${r.assignedUserId} assignedTo=${r.assignedTo ?? ''}`);
     } else {
       // Fallback: the submission stays stored in Netlify Forms and the email notification still goes to Diego.
-      log.error(`fub-forms: FAILED ${m.formName} submission=${id} status=${r.status} attempts=${r.attempts} error=${r.error}. Lead is still in Netlify Forms.`);
+      log.error('fub-forms: FAILED ' + m.formName + ' submission=' + id + ' status=' + r.status + ' attempts=' + r.attempts + ' error=' + r.error + '. Lead is still in Netlify Forms. payload=' + JSON.stringify(redactEvent(event, payload)));
     }
     return { ...m, result: r };
   } catch (err) {
-    log.error('fub-forms: unexpected error:', err?.message || err);
-    return { action: 'error', reason: String(err?.message || err) };
+    log.error('fub-forms: unexpected error (' + (err?.name || 'Error') + '); details omitted');
+    return { action: 'error', reason: 'unexpected error' };
   }
 }
