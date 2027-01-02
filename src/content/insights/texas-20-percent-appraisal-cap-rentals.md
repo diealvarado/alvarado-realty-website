@@ -5,6 +5,8 @@ pubDate: 2026-11-24
 draft: false
 ---
 
+*Updated January 1, 2027.*
+
 If you own a rental in North DFW, in [Flower Mound](/areas/flower-mound/), [Lewisville](/areas/lewisville/), [Grapevine](/areas/grapevine/), [Coppell](/areas/coppell/), or nearby, you may have seen a 20% limit on how much the appraisal district could raise the appraised value from one year to the next. That limit is the "circuit breaker" in Texas Tax Code §23.231. It expired December 31, 2026. The Legislature did not extend it in 2025, and voters were not asked to extend it on the November 4, 2025 ballot.
 
 Diego Alvarado, REALTOR® with Monument Realty, is based in Flower Mound. He helps owners decide whether to sell or lease, and he handles lease listing and tenant placement. Tax questions belong with your appraisal district and a CPA or property-tax consultant. Call [(214) 833-8911](tel:+12148338911) or [start a conversation](/contact/). [Hablo Español](/contacto/).

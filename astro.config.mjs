@@ -121,10 +121,6 @@ function lastmodFor(url) {
       .sort();
     if (dates.length) return dates[dates.length - 1];
   }
-  // Updated insights are listed by slug; keep in sync with src/pages/insights/[...slug].astro (#91).
-  if (insight && insight[1] === 'texas-20-percent-appraisal-cap-rentals') {
-    return new Date('2027-01-01');
-  }
   if (insight) {
     for (const ext of ['md', 'mdx']) {
       const f = `src/content/insights/${insight[1]}.${ext}`;
