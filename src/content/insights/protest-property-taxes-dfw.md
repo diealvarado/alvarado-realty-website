@@ -17,7 +17,7 @@ When your appraisal rises, the district must send a notice of appraised value by
 
 ## What you can protest
 
-Under §41.41, you can protest your property's appraised (market) value, unequal appraisal compared with other properties, denial of a partial exemption, denial of special appraisal, the taxing units or ownership on the record, and any other district or ARB action that adversely affects you. Through the 2026 tax year, it also covers a finding that non-homestead property doesn't qualify for the 20% circuit breaker.
+Under §41.41, you can protest your property's appraised (market) value, unequal appraisal compared with other properties, denial of a partial exemption, denial of special appraisal, the taxing units or ownership on the record, and any other district or ARB action that adversely affects you. Through the 2026 tax year, it also covered a finding that non-homestead property didn't qualify for the 20% circuit breaker. That cap expired December 31, 2026; see [the Texas 20% appraisal cap on rentals](/insights/texas-20-percent-appraisal-cap-rentals/).
 
 The ARB doesn't set tax rates or consider your personal finances; its job is your property's value.
 
@@ -79,7 +79,7 @@ Whether you own in [Flower Mound](/areas/flower-mound/), [Coppell](/areas/coppel
 
 Tax Code §23.23 limits a homestead's **appraised value** to the lesser of market value, or last year's appraised value plus 10% plus new improvements (repairs and ordinary maintenance don't count). It starts January 1 of the tax year after you first qualify for the homestead exemption. It caps appraised value, not the tax rate or your bill, and the district still records your market value.
 
-Rentals and other non-homestead real property have had a separate 20% "circuit breaker" under §23.231. As written, that section expires December 31, 2026, unless the Legislature extends it. See [the Texas 20% appraisal cap on rentals](/insights/texas-20-percent-appraisal-cap-rentals/). Future bills depend on value, exemptions and the rates taxing units adopt, so get any estimate from a tax professional.
+Rentals and other non-homestead real property had a separate 20% "circuit breaker" under §23.231. That cap expired December 31, 2026 under Tax Code §23.231(k) and no longer applies for the 2027 tax year. The separate 10% homestead cap under §23.23 is not affected. Bills filed for the 2027 legislative session are not law. See [the Texas 20% appraisal cap on rentals](/insights/texas-20-percent-appraisal-cap-rentals/). Future bills depend on value, exemptions and the rates taxing units adopt, so get any estimate from a tax professional.
 
 Selling, buying or holding? See [seller services](/sellers/), [buyer services](/buyers/), [investor services](/investors/), or request a [home value review](/home-value/).
 
