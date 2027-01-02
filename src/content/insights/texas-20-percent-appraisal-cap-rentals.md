@@ -60,10 +60,6 @@ If you are weighing whether to keep leasing the home or sell it, start with [Ren
 
 See the city pages for [Flower Mound](/areas/flower-mound/), [Lewisville](/areas/lewisville/), [Grapevine](/areas/grapevine/), [Coppell](/areas/coppell/), [Highland Village](/areas/highland-village/), [Trophy Club](/areas/trophy-club/), [Bedford](/areas/bedford/), and [Euless](/areas/euless/), or browse all [North DFW areas](/areas/).
 
-## Disclaimer
-
-This article is not tax or legal advice. Talk to a CPA or property-tax consultant about your situation. It is not a valuation or a prediction of any 2027 appraised value or tax bill. Confirm parcel facts with the appraisal district. Diego Alvarado is a REALTOR® and Real Estate Planner, not a CPA, attorney, or financial planner.
-
 ## Sources
 
 [Texas Tax Code §23.231, including §23.231(k)](https://tcss.legis.texas.gov/resources/TX/htm/TX.23.htm) (expiration December 31, 2026); [Texas Tax Code §25.19(o)](https://tcss.legis.texas.gov/resources/TX/htm/TX.25.htm) (notice statement); [Texas Tax Code §23.23](https://tcss.legis.texas.gov/resources/TX/htm/TX.23.htm) (residence homestead limitation); [Texas Constitution Article VIII, §1(n) and §1(n-1)](https://tcss.legis.texas.gov/resources/CN/htm/CN.8.htm); Texas Comptroller of Public Accounts, [Valuing Property](https://comptroller.texas.gov/taxes/property-tax/valuing-property.php); Texas Legislature Online bill histories for the 89th Legislature, including [SB 322](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB322); [Texas Legislative Reference Library, November 4, 2025 constitutional amendment election results](https://lrl.texas.gov/legis/ConstAmends/results.cfm?electionDate=2025-11-04). Checked December 28, 2026.
