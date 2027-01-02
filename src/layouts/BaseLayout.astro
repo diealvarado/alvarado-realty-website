@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import JsonLd from '../components/JsonLd.astro';
 import Analytics from '../components/Analytics.astro';
+import UtmCapture from '../components/UtmCapture.astro';
 import { site } from '../data/site';
 import '../styles/global.css';
 
@@ -49,5 +50,6 @@ const canonical = new URL(Astro.url.pathname, site.url).toString();
       <slot />
     </main>
     <Footer />
+    <UtmCapture />
   </body>
 </html>

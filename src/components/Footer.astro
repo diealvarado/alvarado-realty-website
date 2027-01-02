@@ -1,4 +1,6 @@
 ---
+import NewsletterConsent from './NewsletterConsent.astro';
+import UtmFields from './UtmFields.astro';
 import { findMeLinks, site } from '../data/site';
 
 const biggerPocketsLink = findMeLinks.find(({ label }) => label === 'BiggerPockets');
@@ -50,9 +52,11 @@ const biggerPocketsLink = findMeLinks.find(({ label }) => label === 'BiggerPocke
       <p style="margin:0 0 .75rem;font-size:.9rem;color:#94a3b8;">Occasional local notes — not a daily blast.</p>
       <form class="form form-inline form-on-dark" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you/">
         <input type="hidden" name="form-name" value="newsletter" />
+        <UtmFields />
         <p hidden><label>Don’t fill this out: <input name="bot-field" /></label></p>
         <label class="sr-only" for="footer-newsletter-email">Email</label>
         <input id="footer-newsletter-email" type="email" name="email" placeholder="Email address" required />
+        <NewsletterConsent />
         <button class="btn btn-nav" type="submit">Subscribe</button>
       </form>
     </div>
@@ -77,3 +81,28 @@ const biggerPocketsLink = findMeLinks.find(({ label }) => label === 'BiggerPocke
     <p style="margin:0;"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
   </div>
 </footer>
+
+<style is:global>
+  .site-footer .form.form-on-dark .newsletter-consent {
+    color: #cbd5e1;
+    cursor: pointer;
+  }
+  .site-footer .form.form-on-dark .newsletter-consent input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.05rem !important;
+    height: 1.05rem;
+    padding: 0;
+    border: 2px solid #cbd5e1;
+    border-radius: 3px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .site-footer .form.form-on-dark .newsletter-consent input[type="checkbox"]:checked {
+    background: #cbd5e1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%230a2540' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+  .site-footer .form.form-on-dark .newsletter-consent input[type="checkbox"]:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+</style>

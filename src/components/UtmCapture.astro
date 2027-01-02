@@ -1,0 +1,60 @@
+---
+// Captures UTM parameters (first touch in this tab session), the page URL and the referrer
+// into the static hidden fields rendered by UtmFields on the Netlify lead forms, so the submission-created function can pass
+// them to Follow Up Boss. Adds no visible UI and does not change how forms submit or how
+// GA4 lead events fire. Without JavaScript the forms still submit, with these fields empty.
+---
+<script is:inline>
+  (function () {
+    var FORMS = ['contact', 'contacto', 'home-value', 'property-alerts', 'newsletter'];
+    var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+    var KEY = 'arg_utm_v1';
+    function stored() {
+      try { return JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function capture() {
+      var saved = stored();
+      try {
+        var q = new URLSearchParams(window.location.search);
+        var found = {};
+        var any = false;
+        for (var i = 0; i < UTM.length; i++) {
+          var v = q.get(UTM[i]);
+          if (v) { found[UTM[i]] = String(v).slice(0, 200); any = true; }
+        }
+        if (any) {
+          sessionStorage.setItem(KEY, JSON.stringify(found));
+          return found;
+        }
+      } catch (e) {}
+      return saved;
+    }
+    function setHidden(form, name, value) {
+      var inputs = form.querySelectorAll('input[type="hidden"][name="' + name + '"]');
+      for (var i = 0; i < inputs.length; i++) inputs[i].value = value || '';
+    }
+    function fill(form) {
+      var name = form.getAttribute('name');
+      if (FORMS.indexOf(name) === -1) return;
+      var utm = capture();
+      for (var i = 0; i < UTM.length; i++) {
+        if (utm[UTM[i]]) setHidden(form, UTM[i], utm[UTM[i]]);
+      }
+      setHidden(form, 'page_url', window.location.href.split('#')[0].slice(0, 500));
+      var ref = document.referrer || '';
+      if (ref) setHidden(form, 'page_referrer', ref.slice(0, 500));
+    }
+    function fillAll() {
+      var forms = document.querySelectorAll('form[name]');
+      for (var i = 0; i < forms.length; i++) fill(forms[i]);
+    }
+    capture();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fillAll);
+    else fillAll();
+    // Capture phase runs before the GA4 submit handler reads FormData, for both native and fetch submits.
+    document.addEventListener('submit', function (e) {
+      var form = e.target;
+      if (form && form.getAttribute) { try { fill(form); } catch (err) {} }
+    }, true);
+  })();
+</script>

@@ -1,0 +1,6 @@
+---
+// Netlify only records form fields that exist in the built HTML.
+// UtmCapture fills these inputs in the browser; it does not create them.
+const fields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'page_url', 'page_referrer'];
+---
+{fields.map((name) => <input type="hidden" name={name} value="" />)}
