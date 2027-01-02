@@ -1,4 +1,5 @@
 ---
+import NewsletterConsent from '../../components/NewsletterConsent.astro';
 import UtmFields from '../../components/UtmFields.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
@@ -33,6 +34,7 @@ const posts = (await getCollection('insights'))
       <p hidden><label>Don’t fill this out: <input name="bot-field" /></label></p>
       <label class="sr-only" for="newsletter-email">Email</label>
       <input id="newsletter-email" type="email" name="email" placeholder="Email address" required />
+      <NewsletterConsent />
       <button class="btn btn-primary" type="submit">Subscribe</button>
     </form>
   </div></section>

@@ -137,11 +137,11 @@ test('dry run is the default unless FUB_DRY_RUN is exactly false', () => {
   assert.equal(isDryRun({ FUB_DRY_RUN: 'FALSE' }), false);
 });
 
-test('assignment is only added when FUB_ASSIGN_USER_ID is set', () => {
+test('assignment always pins every website lead to Diego (635)', () => {
   const e = mapSubmission(samples.contact).event;
-  assert.equal(applyAssignment(e, {}).person.assignedUserId, undefined);
-  assert.equal(applyAssignment(e, { FUB_ASSIGN_USER_ID: '635' }).person.assignedUserId, 635);
-  assert.equal(applyAssignment(e, { FUB_ASSIGN_USER_ID: 'abc' }).person.assignedUserId, undefined);
+  for (const env of [{}, { FUB_ASSIGN_USER_ID: '635' }, { FUB_ASSIGN_USER_ID: 'abc' }, { FUB_ASSIGN_USER_ID: '1' }]) {
+    assert.equal(applyAssignment(e, env).person.assignedUserId, 635);
+  }
 });
 
 function fakeLog() {
@@ -164,6 +164,7 @@ test('live mode posts with basic auth and retries 429/5xx up to 3 times', async 
   const statuses = [500, 429, 201];
   const calls = [];
   const fetchImpl = async (url, opts) => {
+    if (opts.method === 'GET') return { status: 200, text: async () => JSON.stringify({ people: [{ id: 42, assignedUserId: 635 }] }) };
     calls.push({ url, opts });
     const status = statuses.shift();
     return { status, text: async () => JSON.stringify({ id: 42, assignedUserId: 635, assignedTo: 'Diego Alvarado' }) };
@@ -184,7 +185,10 @@ test('gives up after 3 failed attempts and logs the failure', async () => {
   const log = fakeLog();
   const r = await handleFubSubmission(samples['home-value'], {
     env: { FUB_DRY_RUN: 'false', FUB_API_KEY: 'k' },
-    fetchImpl: async () => { calls++; return { status: 503, text: async () => 'down' }; },
+    fetchImpl: async (url, opts) => {
+      if (opts.method === 'GET') return { status: 200, text: async () => JSON.stringify({ people: [{ id: 42, assignedUserId: 635 }] }) };
+      calls++; return { status: 503, text: async () => 'down' };
+    },
     log, delays: [1, 1],
   });
   assert.equal(calls, 3);

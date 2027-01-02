@@ -1,4 +1,5 @@
 ---
+import NewsletterConsent from './NewsletterConsent.astro';
 import UtmFields from './UtmFields.astro';
 import { findMeLinks, site } from '../data/site';
 
@@ -55,6 +56,7 @@ const biggerPocketsLink = findMeLinks.find(({ label }) => label === 'BiggerPocke
         <p hidden><label>Don’t fill this out: <input name="bot-field" /></label></p>
         <label class="sr-only" for="footer-newsletter-email">Email</label>
         <input id="footer-newsletter-email" type="email" name="email" placeholder="Email address" required />
+        <NewsletterConsent />
         <button class="btn btn-nav" type="submit">Subscribe</button>
       </form>
     </div>

@@ -71,7 +71,8 @@ test('failure logs and returned errors omit personal information echoed by FUB',
       const r = await handleFubSubmission(s, {
         env: { FUB_DRY_RUN: 'false', FUB_API_KEY: 'k' },
         log, delays: [0, 0],
-        fetchImpl: async () => {
+        fetchImpl: async (url, opts) => {
+          if (opts.method === 'GET') return { status: 200, text: async () => JSON.stringify({ people: [{ id: 7, assignedUserId: 635 }] }) };
           if (status === 0) throw new Error(echo);
           return { status, text: async () => echo };
         },
@@ -118,7 +119,8 @@ test('live requests still send full values while success logging stays free of l
   const log = capture();
   await handleFubSubmission(leads[2], {
     env: { FUB_DRY_RUN: 'false', FUB_API_KEY: 'k' }, log,
-    fetchImpl: async (_url, opts) => {
+    fetchImpl: async (url, opts) => {
+      if (opts.method === 'GET') return { status: 200, text: async () => JSON.stringify({ people: [{ id: 1, assignedUserId: 635 }] }) };
       sent = JSON.parse(opts.body);
       return { status: 201, text: async () => JSON.stringify({ id: 1, assignedUserId: 635, assignedTo: 'Diego Alvarado' }) };
     },

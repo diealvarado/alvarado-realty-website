@@ -48,9 +48,10 @@ export function isTruthy(v) {
   return s === 'on' || s === 'true' || s === 'yes' || s === '1' || s === 'checked';
 }
 
-/** Consent for newsletter email. No consent checkbox exists on the site today, so this is false unless one is added. */
+/** Consent for newsletter email, from the required newsletter-consent checkbox. */
 export function newsletterConsent(data) {
-  return ['newsletter-consent', 'email-consent', 'consent'].some((k) => isTruthy(data?.[k]));
+  const v = clean(data?.['newsletter-consent']).toLowerCase();
+  return v === 'yes' || v === 'on';
 }
 
 export function collectUtm(data) {
@@ -88,7 +89,7 @@ export function mapSubmission(payload) {
       action: 'newsletter',
       consent,
       emailOctopusEligible: consent,
-      reason: consent ? 'newsletter with consent: EmailOctopus only (not written by this phase)' : 'newsletter without consent: no FUB event',
+      reason: consent ? 'newsletter with consent: EmailOctopus only, no FUB event' : 'newsletter without consent: no FUB event',
     };
   }
   const type = FORM_TYPES[formName];
@@ -208,13 +209,9 @@ export function parseBaths(text) {
   return m ? Number(m[1]) : null;
 }
 
-/** Optional explicit assignment. Off unless FUB_ASSIGN_USER_ID is a positive integer. */
+/** Every website lead is pinned to Diego. The environment cannot redirect leads to another user. */
 export function applyAssignment(event, env = {}) {
-  const raw = clean(env.FUB_ASSIGN_USER_ID);
-  if (/^\d+$/.test(raw) && Number(raw) > 0) {
-    return { ...event, person: { ...event.person, assignedUserId: Number(raw) } };
-  }
-  return event;
+  return { ...event, person: { ...event.person, assignedUserId: DIEGO_USER_ID } };
 }
 
 export function isDryRun(env = {}) {
@@ -227,7 +224,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  * POST the event with up to 3 attempts on 429, 5xx or network errors.
  * Returns { ok, status, attempts, personId, assignedUserId, dryRun }.
  */
-export async function postEvent(event, { apiKey, fetchImpl = fetch, delays = [1000, 3000], log = console } = {}) {
+export async function postEvent(event, { apiKey, fetchImpl = fetch, delays = [1000, 3000], log = console, retryNotFound = false } = {}) {
   if (!apiKey) return { ok: false, status: 0, attempts: 0, error: 'FUB_API_KEY not set' };
   const auth = 'Basic ' + Buffer.from(`${apiKey}:`).toString('base64');
   let last = { ok: false, status: 0, attempts: 0 };
@@ -255,7 +252,7 @@ export async function postEvent(event, { apiKey, fetchImpl = fetch, delays = [10
     if (status === 200 || status === 201) {
       let person = {};
       try { person = JSON.parse(bodyText || '{}'); } catch {}
-      return { ok: true, status, attempts: attempt, personId: person?.id ?? null, assignedUserId: person?.assignedUserId ?? null, assignedTo: person?.assignedTo ?? null };
+      return { ok: true, status, attempts: attempt, personId: person?.id ?? null, assignedUserId: person?.assignedUserId ?? null, assignedPondId: person?.assignedPondId ?? null, assignedTo: person?.assignedTo ?? null };
     }
     if (status === 204) {
       // Lead flow for this source is archived: FUB ignored the lead.
@@ -264,12 +261,127 @@ export async function postEvent(event, { apiKey, fetchImpl = fetch, delays = [10
     // FUB responses and network errors can echo submitted values, so keep only the status.
     const failure = status === 0 ? 'FUB 0: network error or timeout' : 'FUB ' + status + ': request failed';
     last = { ok: false, status, attempts: attempt, error: failure };
-    const retryable = status === 0 || status === 429 || status >= 500;
+    // A newly created person may briefly return 404 before becoming accessible.
+    const retryable = status === 0 || status === 429 || status >= 500 || (retryNotFound && status === 404);
     if (!retryable || attempt === 3) break;
     log.warn?.(`fub-forms: attempt ${attempt} failed (${status}), retrying`);
     await sleep(delays[attempt - 1] ?? 3000);
   }
   return last;
+}
+
+const FUB_PEOPLE_URL = 'https://api.followupboss.com/v1/people';
+
+/** Retrying request for people lookups and creation. Never logs request queries or response bodies. */
+async function fubPeopleRequest(url, method, body, { apiKey, fetchImpl = fetch, delays = [1000, 3000], log = console }) {
+  const headers = {
+    Authorization: 'Basic ' + Buffer.from(apiKey + ':').toString('base64'),
+    Accept: 'application/json',
+    'X-System': SYSTEM,
+  };
+  if (body) headers['Content-Type'] = 'application/json';
+  let last = { ok: false, status: 0, attempts: 0 };
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    let status = 0;
+    let text = '';
+    try {
+      const res = await fetchImpl(url, {
+        method, headers,
+        ...(body ? { body: JSON.stringify(body) } : {}),
+        signal: AbortSignal.timeout(8000),
+      });
+      status = res.status;
+      text = await res.text().catch(() => '');
+    } catch {
+      status = 0;
+    }
+    if (status === 200 || status === 201) {
+      try {
+        const data = JSON.parse(text);
+        if (data && typeof data === 'object') return { ok: true, status, attempts: attempt, data };
+      } catch {}
+      return { ok: false, status, attempts: attempt, error: 'FUB ' + status + ': invalid people response' };
+    }
+    const error = status === 0 ? 'FUB 0: network error or timeout' : 'FUB ' + status + ': request failed';
+    last = { ok: false, status, attempts: attempt, error };
+    const retryable = status === 0 || status === 429 || status >= 500;
+    if (!retryable || attempt === 3) break;
+    log.warn?.('fub-forms: people ' + method + ' attempt ' + attempt + ' failed (' + status + '), retrying');
+    await sleep(delays[attempt - 1] ?? 3000);
+  }
+  return last;
+}
+
+function mismatch(person, personId, expectedId) {
+  if (expectedId != null && personId != null && String(personId) !== String(expectedId)) {
+    return 'FUB returned a different person than requested';
+  }
+  if (person.assignedUserId != null && Number(person.assignedUserId) !== 0 && Number(person.assignedUserId) !== DIEGO_USER_ID) {
+    return 'FUB returned a person not assigned to Diego';
+  }
+  if (person.assignedPondId) return 'FUB returned a person assigned to a pond';
+  return null;
+}
+
+/** Deliver a lead only to a person assigned to Diego. Never falls back to an unpinned /events POST. */
+export async function deliverToDiego(event, options) {
+  const { apiKey } = options;
+  if (!apiKey) return { ok: false, status: 0, attempts: 0, error: 'FUB_API_KEY not set' };
+  const p = event.person || {};
+  const lookups = [];
+  if (p.emails?.[0]?.value) lookups.push(['email', p.emails[0].value]);
+  if (p.phones?.[0]?.value) lookups.push(['phone', p.phones[0].value]);
+
+  let personId = null;
+  let route = null;
+  let sawOther = false;
+  for (const [kind, value] of lookups) {
+    const qs = new URLSearchParams({
+      [kind]: value,
+      fields: 'assignedUserId,assignedPondId',
+      limit: '100',
+    });
+    const found = await fubPeopleRequest(FUB_PEOPLE_URL + '?' + qs.toString(), 'GET', null, options);
+    if (!found.ok) return { ...found, route: 'lookup', error: 'lookup by ' + kind + ': ' + found.error };
+    if (!Array.isArray(found.data.people)) {
+      return { ok: false, status: found.status, attempts: found.attempts, route: 'lookup', error: 'lookup by ' + kind + ': invalid people response' };
+    }
+    const own = found.data.people.find((x) => x && x.id && Number(x.assignedUserId) === DIEGO_USER_ID && !x.assignedPondId);
+    if (own) {
+      personId = own.id;
+      route = 'existing-' + kind;
+      break;
+    }
+    if (found.data.people.length) sawOther = true;
+  }
+
+  if (personId == null) {
+    const person = { assignedUserId: DIEGO_USER_ID, source: SOURCE, sourceUrl: event.pageUrl, tags: p.tags || [] };
+    for (const k of ['firstName', 'lastName', 'emails', 'phones']) if (p[k]) person[k] = p[k];
+    const created = await fubPeopleRequest(FUB_PEOPLE_URL + '?deduplicate=false', 'POST', person, options);
+    if (!created.ok) return { ...created, route: 'create' };
+    if (!created.data.id) {
+      return { ok: false, status: created.status, attempts: created.attempts, route: 'create', error: 'FUB did not return a new person id' };
+    }
+    personId = created.data.id;
+    route = sawOther ? 'new-duplicate' : 'new';
+    const bad = mismatch(created.data, personId, personId);
+    if (bad) {
+      return { ok: false, status: created.status, attempts: created.attempts, route, personId, assignedUserId: created.data.assignedUserId ?? null, error: bad + '; inquiry not attached' };
+    }
+  }
+
+  const isNew = !route.startsWith('existing-');
+  const targeted = {
+    ...event,
+    person: isNew ? { id: personId } : { ...p, id: personId, assignedUserId: DIEGO_USER_ID },
+  };
+  const r = await postEvent(targeted, { ...options, retryNotFound: isNew });
+  if (r.ok) {
+    const bad = mismatch(r, r.personId, personId);
+    if (bad) return { ...r, ok: false, route, error: bad };
+  }
+  return { ...r, route, personId: r.personId ?? personId };
 }
 
 function maskName(v) {
@@ -347,16 +459,23 @@ export async function handleFubSubmission(payload, { env = process.env, fetchImp
       return m;
     }
     const event = applyAssignment(m.event, env);
+    const configured = clean(env.FUB_ASSIGN_USER_ID);
+    if (configured && configured !== String(DIEGO_USER_ID)) {
+      log.warn?.('fub-forms: FUB_ASSIGN_USER_ID is not 635; ignoring it and pinning to Diego (635)');
+    }
     if (isDryRun(env)) {
-      log.log('fub-forms: DRY RUN (FUB_DRY_RUN is not "false"), would POST /v1/events submission=' + id + ' payload=' + JSON.stringify(redactEvent(event, payload)));
+      log.log('fub-forms: DRY RUN (FUB_DRY_RUN is not "false"), would look up by email then phone; if assigned to 635 post the event to that person, otherwise create a person with assignedUserId=635 and deduplicate=false, then POST /v1/events by person id submission=' + id + ' payload=' + JSON.stringify(redactEvent(event, payload)));
       return { ...m, dryRun: true };
     }
-    const r = await postEvent(event, { apiKey: env.FUB_API_KEY, fetchImpl, log, delays });
+    const r = await deliverToDiego(event, { apiKey: env.FUB_API_KEY, fetchImpl, log, delays });
     if (r.ok) {
-      log.log(`fub-forms: posted ${m.formName} submission=${id} status=${r.status} attempts=${r.attempts} personId=${r.personId} assignedUserId=${r.assignedUserId} assignedTo=${r.assignedTo ?? ''}`);
+      log.log('fub-forms: posted ' + m.formName + ' submission=' + id + ' route=' + r.route + ' status=' + r.status + ' attempts=' + r.attempts + ' personId=' + r.personId + ' assignedUserId=' + r.assignedUserId);
+      if (Number(r.assignedUserId) !== DIEGO_USER_ID) {
+        log.warn?.('fub-forms: assignment not yet confirmed as 635 submission=' + id + ' personId=' + r.personId);
+      }
     } else {
       // Fallback: the submission stays stored in Netlify Forms and the email notification still goes to Diego.
-      log.error('fub-forms: FAILED ' + m.formName + ' submission=' + id + ' status=' + r.status + ' attempts=' + r.attempts + ' error=' + r.error + '. Lead is still in Netlify Forms. payload=' + JSON.stringify(redactEvent(event, payload)));
+      log.error('fub-forms: FAILED ' + m.formName + ' submission=' + id + ' route=' + (r.route ?? 'none') + ' status=' + r.status + ' attempts=' + r.attempts + ' personId=' + (r.personId ?? 'none') + ' error=' + r.error + '. Lead is still in Netlify Forms. payload=' + JSON.stringify(redactEvent(event, payload)));
     }
     return { ...m, result: r };
   } catch (err) {

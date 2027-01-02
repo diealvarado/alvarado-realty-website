@@ -5,6 +5,7 @@
 // FUB posting is a dry run unless FUB_DRY_RUN=false.
 
 import { handleFubSubmission } from './lib/fub-forms.mjs';
+import { handleNewsletter } from './lib/emailoctopus.mjs';
 
 const FROM = 'Diego Alvarado <diego@alvaradorealtygroup.com>';
 const REPLY_TO = 'diego@alvaradorealtygroup.com';
@@ -105,6 +106,7 @@ export const handler = async (event) => {
   try {
     const payload = JSON.parse(event.body || '{}').payload || {};
     await handleFubSubmission(payload);
+    if (payload.form_name === 'newsletter') await handleNewsletter(payload);
   } catch (err) {
     console.error('fub-forms: could not read submission (' + (err?.name || 'Error') + '); details omitted');
   }
