@@ -1,69 +1,62 @@
 ---
-title: "The Texas 20% Appraisal Cap on Rentals: What North DFW Owners Should Know"
-description: "Texas's temporary 20% appraisal cap on eligible rentals expires December 31, 2026. What North DFW owners should know, and what to confirm with a CPA."
+title: "The Texas 20% Appraisal Cap on Rentals After December 31, 2026"
+description: "Texas's 20% circuit breaker cap on eligible non-homestead property, including many rentals, expired December 31, 2026. What North DFW rental owners should check on 2027 notices."
 pubDate: 2026-11-24
 draft: false
 ---
 
-If you own a rental in North DFW — in [Flower Mound](/areas/flower-mound/), [Lewisville](/areas/lewisville/), [Grapevine](/areas/grapevine/), Plano, Frisco, Keller, or Southlake — a temporary state law has limited how much the appraisal district can raise the appraised value in a year. It is called the 20% "circuit breaker" cap. It is not the 10% homestead cap, and it is scheduled to expire December 31, 2026.
+If you own a rental in North DFW, in [Flower Mound](/areas/flower-mound/), [Lewisville](/areas/lewisville/), [Grapevine](/areas/grapevine/), [Coppell](/areas/coppell/), or nearby, you may have seen a 20% limit on how much the appraisal district could raise the appraised value from one year to the next. That limit is the "circuit breaker" in Texas Tax Code §23.231. It expired December 31, 2026. The Legislature did not extend it in 2025, and voters were not asked to extend it on the November 4, 2025 ballot.
 
-You and Diego will not treat this as tax or legal advice. Diego Alvarado, REALTOR® and Real Estate Planner with Monument Realty, is based in Flower Mound. He can list a home for sale or handle lease listing and tenant placement. He does not offer ongoing property management, and he is not a CPA, attorney, or financial planner. Confirm the details with your appraisal district and a CPA or property-tax consultant.
+Diego Alvarado, REALTOR® with Monument Realty, is based in Flower Mound. He helps owners decide whether to sell or lease, and he handles lease listing and tenant placement. Tax questions belong with your appraisal district and a CPA or property-tax consultant. Call [(214) 833-8911](tel:+12148338911) or [start a conversation](/contact/). [Hablo Español](/contacto/).
 
-Call [(214) 833-8911](tel:+12148338911) or [start a conversation](/contact/). [Hablo Español](/contacto/).
+## What changed on December 31, 2026
 
-## What the 20% circuit breaker actually limits
+The circuit breaker was written as a temporary rule for tax years 2024, 2025, and 2026. Tax Code §23.231(k) says the section expires December 31, 2026, and the constitutional provision behind it, Article VIII, Section 1(n-1), expires the same day. Several bills in 2025 would have extended it or made it permanent. None passed.
 
-The cap limits the *appraised value* used to calculate property taxes. It does not cap your tax rate or freeze the bill. Local taxing units still set rates, and appraisal districts still determine market value as of January 1.
+For the 2027 tax year, the notice language in Tax Code §25.19(o) describes what happens if the expiration date is not extended: beginning in the 2027 tax year, the circuit breaker limitation "will no longer be in effect and may result in an increase in ad valorem taxes imposed on real property previously subject to the limitation."
 
-Under Tax Code §23.231, the appraisal office may not raise the appraised value above the lesser of the property's market value, or last year's appraised value plus 20 percent of that value plus the market value of all new improvements. A "new improvement" is an improvement made after the most recent appraisal that increases market value and was not already in last year's appraised value — not ordinary repairs or maintenance. Replacement structures after a casualty or wind or water damage have special rules. Your notice of appraised value must say whether the property qualifies.
+That does not mean every rental's tax bill goes up by a set amount. It means the 20% limit on the appraised value is no longer there. Your 2027 appraised value, exemptions, and the tax rates set by your local taxing units decide the bill.
 
-## Who qualifies — and when it starts
+## What the 20% cap did while it was in effect
 
-The limitation applies only to real property that is not a qualifying residence homestead, is not receiving special appraisal (including agricultural land, timberland, recreational, park and scenic land, public access airport property, or restricted-use timberland), and has an appraised value of not more than a Comptroller-set threshold in the tax year the property first qualifies. The Comptroller has published those amounts as **$5,000,000** for 2024, **$5,160,000** for 2025, and **$5,320,000** for 2026. Check the value and qualification statement on your notice, including in [Coppell](/areas/coppell/), [Trophy Club](/areas/trophy-club/), [Highland Village](/areas/highland-village/), [Bedford](/areas/bedford/), and [Euless](/areas/euless/). Acreage with agricultural special appraisal is not covered.
+The cap limited the appraised value used to calculate taxes. It did not cap tax rates. For eligible property, the appraised value could not go above the lesser of market value, or last year's appraised value plus 20% plus the market value of new improvements.
 
-You do not apply. Tarrant Appraisal District states that it applies the limitation automatically. Dallas and Collin appraisal districts describe the same statutory cap. Denton County properties follow the same state law; confirm your notice with Denton CAD. The Comptroller notes that you may protest a denial.
+It applied to real property that was not a qualifying residence homestead, was not under special appraisal such as agricultural or timber land, and was at or under a value threshold set by the Comptroller: $5,000,000 for 2024, $5,160,000 for 2025, and $5,320,000 for 2026. It started on January 1 of the tax year after the first tax year the owner owned the property on January 1, and it ended when ownership changed.
 
-The cap takes effect on January 1 of the tax year after the first tax year the owner owns the property on January 1 — not in that first January 1 year. Pre-2023 acquisitions are treated as January 1, 2023, so the cap could first apply on January 1, 2024. A sale resets it the following January 1; Tarrant Appraisal District says the tax base then increases to current market value until the new owner is eligible. If your first January 1 of ownership is in 2026, the cap would otherwise start on January 1, 2027, after the scheduled expiration. Ask your appraisal district and a CPA about your closing date.
+## The 10% homestead cap is a different rule
 
-## How this differs from the 10% homestead cap
+A qualifying residence homestead has its own 10% limitation under Tax Code §23.23. That limitation is not tied to the December 31, 2026 expiration of the circuit breaker. If a home moves between owner-occupied and rental use, ask your appraisal district which rule applies to it for 2027.
 
-A qualifying residence homestead has a separate 10% limitation under Tax Code §23.23. It starts the January 1 after homestead qualification, ends when that exemption no longer applies, has no value threshold, and is not scheduled to expire with the circuit breaker. The two caps do not stack. Converting to or from a rental can change which rule applies — ask your CPA and the appraisal district.
+## What North DFW rental owners should check in 2027
 
-| | 10% homestead cap (§23.23) | 20% circuit breaker (§23.231) |
-| --- | --- | --- |
-| Annual limit | 10% plus new improvements, never above market | 20% plus new improvements, never above market |
-| Applies to | Qualifying residence homestead | Eligible non-homestead real property at or below the threshold |
-| Value ceiling | None | $5,000,000 (2024), $5,160,000 (2025), $5,320,000 (2026) |
-
-## What North DFW rental owners should weigh now
-
-The law is statewide. Your notice and taxing units are local.
-
-**1. Read the 2026 notice.** It should state market and appraised values and whether the property qualifies. A gap between market value and the capped appraised value is this year's holdback, not a predicted 2027 bill.
-
-**2. The cap is scheduled to end this year.** Voters approved temporary constitutional authority on November 7, 2023 (Proposition 4, H.J.R. 2). Senate Bill 2 added §23.231, effective January 1, 2024, for tax years 2024 through 2026. The statute and the constitutional provisions expire December 31, 2026. As of November 24, 2026, the Comptroller still lists that expiration. Unless the Legislature extends the law, the cap is not scheduled to apply in 2027, and a capped property can be appraised at market value under whatever law is then in effect.
-
-**3. Don't estimate your tax bill from general information.** Rates, exemptions, and 2027 market value vary by property. A CPA or property-tax consultant can model this from *your* 2026 notice.
-
-**4. Decide the property's job, then get tax advice on the numbers.** You and Diego will look at the real-estate path — comps, condition, and whether you want to be the landlord after a tenant moves in. Tax treatment belongs with your CPA. See [leasing and tenant placement](/leasing/), [Rent or Sell Your North DFW Home?](/insights/rent-or-sell-north-dfw/), [real estate wealth planning](/wealth-planning/), and [investor coverage](/investors/).
+1. Compare your 2026 notice with your 2027 notice. On the 2026 notice, look at market value next to the capped appraised value. That gap was the amount the cap held back for 2026.
+2. Read the 2027 notice of appraised value when it arrives, usually in the spring. Check the market value and the appraised value, and whether any limitation is shown.
+3. Watch the protest deadline printed on your notice. If you disagree with the 2027 value, the appraisal district and a property-tax consultant can explain your options.
+4. Keep tax questions with a CPA or property-tax consultant. You and Diego can work through the real-estate side: what the home would sell for, what it could lease for, and whether you want to keep being the landlord.
+5. Watch the 2027 legislative session. Bills have been filed for the 90th Legislature that would create a new limit on non-homestead property, but as filed they would start in 2028 and depend on voter approval of a constitutional amendment. A filed bill is not law.
 
 ## FAQs
 
-**Does the 20% cap apply automatically to my rental?**
-If the property qualifies, yes. Tarrant Appraisal District says no application is required. Check your notice; the Comptroller says you may protest a denial.
+**Did the Texas 20% appraisal cap on rentals expire?**
+Yes. Tax Code §23.231(k) set the expiration at December 31, 2026, and no 2025 law or November 2025 constitutional amendment extended it. Confirm current law with your appraisal district.
 
-**What if I just bought the property, or I sell it?**
-The cap starts the January 1 after the first tax year you own the property on January 1, and it ends when ownership changes. Ask your appraisal district and CPA how a 2025 or 2026 purchase is treated.
+**Will my 2027 appraisal go up to market value?**
+The 20% limit no longer holds the appraised value below market value. How much any one property's appraised value changes depends on its 2027 market value and its prior appraised value. Your appraisal district's notice shows both.
 
-**Will my 2027 appraisal jump if the cap expires?**
-There's no single number that fits every property. If the cap is not extended, 2027 appraisals can be at market value. Your bill depends on that value, exemptions, and rates — a question for your CPA.
+**Will my property tax bill go up?**
+Not necessarily by any set amount. The bill depends on the appraised value, exemptions, and tax rates set by local taxing units. A CPA or property-tax consultant can estimate it from your notices.
 
-**If I lease the home, will Diego manage it?**
-No. Diego offers lease listing and tenant placement only. After move-in, care of the home stays with you.
+**Does this affect my homestead?**
+The circuit breaker applied to property that was not a qualifying residence homestead. The separate 10% homestead limitation under Tax Code §23.23 is not tied to this expiration.
 
-## Ready to talk through the property side?
+**Could the cap come back?**
+The Legislature can pass a new law, and a limit on non-homestead property needs constitutional authority. Bills filed for the 2027 session would, as written, start in 2028 and depend on voter approval. Check with your appraisal district for the current rule.
 
-If you want to lease the home, start at [leasing and tenant placement](/leasing/). For a specific address in Flower Mound, Lewisville, Plano, Frisco, Keller, Southlake, or another North DFW city, call Diego at **[(214) 833-8911](tel:+12148338911)** or [send a message](/contact/). [Hablo Español](/contacto/).
+## Talk through the property side
+
+If you are weighing whether to keep leasing the home or sell it, start with [Rent or Sell Your North DFW Home?](/insights/rent-or-sell-north-dfw/). For lease listing and tenant placement, see [leasing](/leasing/). For investor questions, see [investors](/investors/). You can also read about [real estate wealth planning](/wealth-planning/).
+
+See the city pages for [Flower Mound](/areas/flower-mound/), [Lewisville](/areas/lewisville/), [Grapevine](/areas/grapevine/), [Coppell](/areas/coppell/), [Highland Village](/areas/highland-village/), [Trophy Club](/areas/trophy-club/), [Bedford](/areas/bedford/), and [Euless](/areas/euless/), or browse all [North DFW areas](/areas/).
 
 ## Disclaimer
 
@@ -71,4 +64,6 @@ This article is not tax or legal advice. Talk to a CPA or property-tax consultan
 
 ## Sources
 
-Texas Comptroller of Public Accounts, [Valuing Property](https://comptroller.texas.gov/taxes/property-tax/valuing-property.php) (2024–2026 eligibility amounts and December 31, 2026 expiration); Texas Comptroller, [Property Tax Today](https://comptroller.texas.gov/taxes/property-tax/newsletter/vol35-jan26.php) (January 1, 2026); Texas Comptroller, [Texas Property Tax Basics](https://comptroller.texas.gov/taxes/property-tax/docs/96-1425.pdf) (January 2026); [S.B. 2, 88th Legislature, 2nd Called Session (2023), enrolled](https://capitol.texas.gov/tlodocs/882/billtext/html/SB00002F.htm) (adding Tax Code §23.231, effective January 1, 2024 if the amendment passed; §23.231(k) expires December 31, 2026); [H.J.R. 2, 88th Legislature, 2nd Called Session (2023), enrolled](https://capitol.texas.gov/tlodocs/882/billtext/html/HJ00002F.HTM) (adding Texas Constitution Article VIII, §1(n) and (n-1), submitted to voters November 7, 2023 as Proposition 4; §1(n-1) expires December 31, 2026); Texas Comptroller, Valuing Property, and Tax Code §23.23 (10% residence-homestead limitation); [Tarrant Appraisal District, Circuit Breaker Limitation Updates](https://www.tad.org/circuit-breaker-limitation-updates) (March 31, 2026); [Collin Central Appraisal District, "What is a Circuit Breaker Limitation?"](https://collincad.org/faqs/what-is-a-circuit-breaker-limitation/); [Dallas Central Appraisal District, circuit-breaker FAQ](https://support.dallascad.org/hc/en-us/articles/32252739373211-I-have-a-question-about-the-Circuit-breaker) (updated June 4, 2025).
+[Texas Tax Code §23.231, including §23.231(k)](https://tcss.legis.texas.gov/resources/TX/htm/TX.23.htm) (expiration December 31, 2026); [Texas Tax Code §25.19(o)](https://tcss.legis.texas.gov/resources/TX/htm/TX.25.htm) (notice statement); [Texas Tax Code §23.23](https://tcss.legis.texas.gov/resources/TX/htm/TX.23.htm) (residence homestead limitation); [Texas Constitution Article VIII, §1(n) and §1(n-1)](https://tcss.legis.texas.gov/resources/CN/htm/CN.8.htm); Texas Comptroller of Public Accounts, [Valuing Property](https://comptroller.texas.gov/taxes/property-tax/valuing-property.php); Texas Legislature Online bill histories for the 89th Legislature, including [SB 322](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB322); [Texas Legislative Reference Library, November 4, 2025 constitutional amendment election results](https://lrl.texas.gov/legis/ConstAmends/results.cfm?electionDate=2025-11-04). Checked December 28, 2026.
+
+For a specific address in Flower Mound, Lewisville, Grapevine, Coppell, or another North DFW city, call Diego at **[(214) 833-8911](tel:+12148338911)** or [send a message](/contact/). [Hablo Español](/contacto/).

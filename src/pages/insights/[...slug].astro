@@ -15,6 +15,9 @@ const { Content } = await render(post);
 const pageUrl = new URL(`/insights/${post.id}/`, site.url).toString();
 // Insights store only pubDate; the sitemap uses it as lastmod too, so dateModified matches.
 const published = post.data.pubDate.toISOString().slice(0, 10);
+// Updated insights are listed by slug so the content schema stays unchanged (#91).
+const updatedInsights: Record<string, string> = { 'texas-20-percent-appraisal-cap-rentals': '2027-01-01' };
+const updated = updatedInsights[post.id];
 // Spanish insights (#84) are listed by slug so the content schema stays unchanged.
 const spanishInsights = new Set(['guia-comprar-casa-norte-dfw', 'proceso-de-compra-de-casa-dfw']);
 const lang: 'en' | 'es' = spanishInsights.has(post.id) ? 'es' : 'en';
@@ -106,7 +109,7 @@ const article = {
   mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
   image: `${site.url}/og-default.svg`,
   datePublished: published,
-  dateModified: published,
+  dateModified: updated ?? published,
   inLanguage: lang,
   author: {
     '@type': 'Person',
@@ -128,7 +131,7 @@ const article = {
   <section class="page-hero"><div class="container" style="max-width:42rem;">
     <p class="eyebrow">{lang === 'es' ? 'Guías' : 'Insights'}</p>
     <h1>{post.data.title}</h1>
-    <p class="hint">{pubDateLabel}</p>
+    <p class="hint">{pubDateLabel}{updated && <> · Updated <time datetime={updated}>{formatPubDate(new Date(updated))}</time></>}</p>
   </div></section>
   <section class="section" style="padding-top:0;"><div class="container prose" style="max-width:42rem;">
     <Content />
